@@ -43,24 +43,30 @@ dialog{padding:0;border:0;border-radius:20px;color:inherit;width:min(850px,95vw)
 @media(max-width:860px){.banner{margin-bottom:15px}.mealcard{padding:15px}.picbtn{aspect-ratio:1.55}.hiker .mealcard{display:flex}.eatrow.row{grid-template-columns:72px 1fr 67px;gap:8px}.eatrow .previewpair img{width:72px;height:56px}.tabs button{min-width:108px}#twoPlans button{padding:12px}#twoPlans{gap:8px}#twoPlans span{font-size:14px}.foodmain{width:100%}}
 @media(max-width:530px){.banner{min-height:114px;padding:18px 6%;border-radius:14px}.banner h1{font-size:29px}#days .bar h2{font-size:17px}.picbtn{aspect-ratio:1.24}#twoPlans b{font-size:16px}#twoPlans span{line-height:1.5}.mealhead{flex-wrap:wrap}.mealhead h3{font-size:20px}#layers{margin-top:10px}.bar.noteinfo{gap:10px}.sub{font-size:14px}.large .picbtn{aspect-ratio:1}.tabs button{min-width:100px}#atlas .source{font-size:14px}}
 
-#map.local-basemap-on,#rmap.local-basemap-on{background:#f1efe7;background-image:none}.base-town{color:#516760;font:600 12px/18px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 1px white,1px 0 white,-1px 0 white,0 -1px white}.base-town.major{font-size:14px;font-weight:700;color:#3c625a}.leaflet-control-attribution{font-size:10px!important;max-width:95%;white-space:normal}</style></head><body><div class="wrap">
+#map.local-basemap-on,#rmap.local-basemap-on{background:#f1efe7;background-image:none}.base-town{color:#516760;font:600 12px/18px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;white-space:nowrap;pointer-events:none;text-shadow:0 1px white,1px 0 white,-1px 0 white,0 -1px white}.base-town.major{font-size:14px;font-weight:700;color:#3c625a}.leaflet-control-attribution{font-size:10px!important;max-width:95%;white-space:normal}/* Gaode's official keyless embed, with the original itinerary map available as fallback. */
+.gaode-tabs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.gaode-tabs button,.gaode-tabs a,.gaode-mini{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:6px 11px;border:1px solid #c2d4c7;background:#fff;border-radius:9px;font-size:13px;font-weight:650;text-decoration:none;color:#165344;cursor:pointer}.gaode-tabs button.on{background:#165344;color:#fff;border-color:#165344}.gaode-tabs a{margin-left:auto}.gaode-form{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 12px;margin:0 0 10px;background:#e9f1ec;border:1px solid #c8d9cf;border-radius:12px}.gaode-form input{min-width:100px;flex:1;padding:9px;background:white;border:1px solid #b7cfc0;border-radius:8px}.gaode-form select{max-width:118px;padding:8px;border:1px solid #b7cfc0;background:white;border-radius:8px}.gaode-form button{color:white;background:#165344;border-radius:8px;padding:9px 12px;white-space:nowrap}.gaode-form small{width:100%;color:#405c50}.gaode-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f0f1eb;z-index:600;border-radius:14px}.gaode-frame[hidden],.mapcontrol[hidden],.mapkey[hidden]{display:none!important}.atlas-entry{position:relative;display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding-bottom:8px}.atlas-entry .row{border:0;padding-bottom:6px}.atlas-entry .gaode-mini{align-self:flex-end;margin-right:4px}.gaode-mini{color:#175342;white-space:nowrap}.day-map-box{min-width:0;display:flex;flex-direction:column;position:relative;background:#f5f8f3;padding:10px}.day-map-stage{position:relative;flex:1;min-height:350px;border-radius:14px;overflow:hidden}.day-map-stage #rmap{height:100%;min-height:350px}.day-map-box .gaode-tabs{margin-bottom:8px}.day-map-box select{max-width:100%;width:100%;border:1px solid #bfd0c5;border-radius:8px;background:white;padding:7px;margin:0 0 8px}.gaode-status{font-size:12px;margin:6px 0;color:#42564e;line-height:1.45}.gaode-day-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.gaode-day-links a{font-size:12px;min-height:29px}.gaode-day-links a:before{content:'↗ ';}.gaode-tabs .local-only[hidden]{display:none}.gaode-frame[hidden]{pointer-events:none}
+@media(max-width:740px){.gaode-tabs{gap:5px}.gaode-tabs button,.gaode-tabs a{font-size:12px;padding:6px 8px}.day-map-stage,.day-map-stage #rmap{min-height:340px}.gaode-form input{width:100px}.gaode-form select{max-width:97px}.gaode-form small{font-size:12px}.atlas-entry .gaode-mini{font-size:13px}}
+</style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 42 36" fill="none" stroke="#175146" stroke-width="2.2"><circle cx="28" cy="8" r="5" fill="#d88446" stroke="none"/><path d="M1 23L15 6L30 23M20 23L31 13L41 23M3 28Q11 25 21 28T39 28M10 33H32"/></svg>滇西慢游</div><nav><a href="#logistics">出行安排</a><a href="#atlas">全景地图</a><a href="#days">每日行程</a></nav></header><main><section id="logistics" class="section" hidden><div class="banner"><img src="visits--heshun1.webp" style="object-position:50% 42%" alt="和顺屋檐与冬日花木"><h1>出行安排</h1></div><div class="bar"><h2>住在和顺，四日包车</h2><button class="btn" id="logExport">生成司机行程单</button></div>
-<div class="hotel"><div><small>和顺古镇　/　水碓村 · 住宿介绍</small><h3>縂理大院 · Purity Villa</h3><p>水碓村上一社 24 号刘家大院，近野鸭湖。老宅始建于 1933 年，沿院落向里走，能看到天井、走马串阁楼和后花园。午后可以回院子喝茶歇脚，等古镇人少些再出门。</p><div class="actions"><a href="https://uri.amap.com/search?keyword=腾冲和顺縂理大院刘家大院&callnative=1" target="_blank" rel="noopener">高德找酒店</a><a href="https://www.sohu.com/a/476937668_100015055" target="_blank" rel="noopener">老宅介绍</a><a href="tel:08755158001">前台 0875-5158001</a></div></div>
+<div class="hotel"><div><small>和顺古镇　/　水碓村 · 住宿介绍</small><h3>縂理大院 · Purity Villa</h3><p>水碓村上一社 24 号刘家大院，近野鸭湖。老宅始建于 1933 年，沿院落向里走，能看到天井、走马串阁楼和后花园。午后可以回院子喝茶歇脚，等古镇人少些再出门。</p><div class="actions"><a href="https://uri.amap.com/search?keyword=和顺縂理大院&city=530581&view=map&callnative=1" target="_blank" rel="noopener">高德找酒店</a><a href="https://www.sohu.com/a/476937668_100015055" target="_blank" rel="noopener">老宅介绍</a><a href="tel:08755158001">前台 0875-5158001</a></div></div>
 <div class="tip"><b>和管家确认三件事</b><p>① 发一个九座车能停的接驳点，约好两批行李转运。</p><p>② 确认一楼房间、到餐厅的门槛和少坡路线。</p><p>③ 游览日 09:30 出发，提前确认早餐和古镇接驳。元旦晚确认次日送机车辆与行李空间。</p></div></div>
 <div id="private"></div><div class="loggrid" id="loggrid"><article><small>12.27 周日 · 抵达</small><h3>分两次接机</h3><p>第一批 1 人从武汉经成都到达，第二批 6 人从上海到达。两批均到腾冲驼峰机场 T2，落地后分别送入和顺。</p></article><article id="charter"><small>12.29 周二 至 01.01 周五</small><h3>九座车含司机 · 每天 09:30</h3><p>12.28　和顺慢游，不占包车日<br>12.29　大地茶海、坝派、荷花<br>12.30　<span id="charter30"></span><br>12.31　新寨、比顿<br>01.01　芒市，当天返回</p><p class="sub">接送机另计。请司机确认节假日路况、跨城里程、停车费和超时计费。</p></article><article><small>01.02 周六 · 返程</small><h3>七人同车，一次送机</h3><p>按较早航班倒推，全员一起从和顺前往驼峰机场 T2。事先确认七人和行李都能装下，避免临时加车。</p></article></div>
 <p class="noteinfo sub" id="datahint">公开版不列私人电话和完整航班资料。司机单可复制编辑，不会自动发送。</p></section>
-<section id="atlas" hidden><div class="banner"><!-- 北海湿地 · https://www.amap.com/ranking/baoshan/scenic/530581 --><img src="visits--beihai-banner.jpg" style="object-position:50% 47%" alt="腾冲北海湿地，阳光穿过云层洒向远山与湖面"><h1>全景地图</h1></div><div class="source"><span id="tally"></span><button onclick="document.querySelector('#method').scrollIntoView()">怎么看分</button></div><div class="bar"><h2><small id="count"></small></h2><span class="sub">数字为景点评分，橙红色餐具为餐厅。点「处」展开。</span></div>
+<section id="atlas" hidden><div class="banner"><!-- 北海湿地 · https://www.amap.com/ranking/baoshan/scenic/530581 --><img src="visits--beihai-banner.jpg" style="object-position:50% 47%" alt="腾冲北海湿地，阳光穿过云层洒向远山与湖面"><h1>全景地图</h1></div><div class="source"><span id="tally"></span><button onclick="document.querySelector('#method').scrollIntoView()">怎么看分</button></div><div class="bar"><h2><small id="count"></small></h2><span class="sub">右侧为精选景点与餐厅。点「高德查地址」看真实位置；本地行程点位可看评分。</span></div>
 <div class="toolbar" id="layers"></div><div class="toolbar" id="filters"></div>
-<button class="chip" id="map30" data-jumpplan="1" hidden></button><div class="explore"><div class="panel mc"><div id="map"></div><div class="mapcontrol"><button id="base">只看点位</button><button id="fit">看全图</button></div><div class="mapkey"><b style="color:#0f5449">● 80 分起</b><b style="color:#99571b">● 65–79</b><b style="color:#586965">● 64 及以下</b></div></div><div class="panel places" id="list"></div></div>
-<p class="sub" style="margin-top:10px" id="mapmsg">本地滇西底图（主要道路、水系与地名）随网页加载，不依赖境外地图服务。底图及点位仅供行程规划，实时路况与行车导航请使用详情中的高德搜索。</p>
+<button class="chip" id="map30" data-jumpplan="1" hidden></button>
+<div class="gaode-tabs"><button id="atlasGaode" type="button" class="on">高德地图</button><button id="atlasLocal" type="button">行程点位 / 离线底图</button><a id="atlasOpen" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer">在高德打开 ↗</a></div>
+<form id="gaodeSearch" class="gaode-form"><input id="gaodeKeyword" type="search" placeholder="高德搜地点、地址、停车场…" aria-label="高德搜索地点" required><select id="gaodeCity" aria-label="高德搜索城市"><option value="530581">腾冲</option><option value="533103">芒市</option><option value="533102">瑞丽</option><option value="530502">保山隆阳</option><option value="530523">龙陵</option></select><button type="submit">高德搜索</button><small>高德实时地点搜索；不局限于本攻略。地图中可点地点查看地址、路线。</small></form>
+<div class="explore"><div class="panel mc"><div id="map"></div><iframe class="gaode-frame" id="atlasFrame" title="高德全景地图" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen hidden></iframe><div class="mapcontrol"><button id="base">只看点位</button><button id="fit">看全图</button></div><div class="mapkey"><b style="color:#0f5449">● 80 分起</b><b style="color:#99571b">● 65–79</b><b style="color:#586965">● 64 及以下</b></div></div><div class="panel places" id="list"></div></div>
+<p class="sub" style="margin-top:10px" id="mapmsg">高德地图提供真实道路与地点。所有攻略点位、评分和路线示意仍可在「行程点位 / 离线底图」查看。若高德加载不出来，可切回本地底图；行车前需核对准确落客点。</p>
 <section id="method" class="section"><h2>景点评分依据</h2>
 <details><summary>按这次七人冬游的需要比较</summary><p>体验与独特性占 30%，长辈能否一起玩占 25%，当季能看到的景色占 20%，人文与地方特色占 15%，从和顺往返的便利度占 10%。各项十分制，加权后换算成百分制并四舍五入。分数是编辑判断，非平台星级。</p><p>走平路没问题，连续爬坡比较吃力。带长辈实走、写明下车点和折返方式的笔记更有用。航拍、长焦、旺季照片即使漂亮，也不直接推高冬天在地面能看到的景色分。</p></details>
 <details><summary>博主和评论怎么筛</summary><p id="how"></p><p>「高」指亲历细节具体，能分清季节、路线和局限。「中」指有帮助但缺部分细节。「低」包括宣传性强、体验过短或地点只能确认到片区。判断针对这一篇的参考价值。点赞数、官方宣传、携程和 Trip.com 都不参与打分。</p><p>评论只摘录可见且有用的问答或异议，每篇笔记只计一次。清凉山茶体验暂评，产地账号只用来核对景观。配图是笔记局部预览，可点击放大。原文若需登录或失效，可按标题和作者搜索。</p></details>
 <details><summary>哪些照片和说法被排除了</summary><p>火山公园一张效果图，评论区说明使用了 AI，未用于判断实景。清凉山不引用绮罗茶场的亲子体验。芒令独树成林与姐东榕树王分开核对。银杏村封面只显示盛景，不代表出发当周还有叶子。</p></details></section></section><section class="section" id="days"><div class="banner"><img src="visits--hemu7.jpg" style="object-position:50% 54%" alt="和睦村的古茶树与瓦顶"><h1>每日行程</h1></div><div class="bar"><h2>12 月 27 日至 1 月 2 日</h2><button class="btn" id="export">生成司机行程单</button></div>
 <div id="tabs" class="tabs"></div><div id="twoPlans" role="group" aria-label="12 月 30 日路线" hidden>
  <button data-plan="split"><b>方案一 · 分两组</b><span>外婆逛茶花村，徒步组去林家铺。需另约一辆车。</span></button>
- <button data-plan="family"><b>方案二 · 一起走</b><span>上午和睦茶花村，下午界头造纸。一辆车即可。</span></button></div><div class="trip"><div class="detail" id="day"></div><div id="rmap"></div></div>
-<div class="bar noteinfo"><span class="sub">地图连线仅示意行程。餐厅尚未预订。更换方案和餐厅后，地图与司机单会同步更新。</span><button class="stop" id="dayMap">当天地图</button></div>
+ <button data-plan="family"><b>方案二 · 一起走</b><span>上午和睦茶花村，下午界头造纸。一辆车即可。</span></button></div><div class="trip"><div class="detail" id="day"></div><div class="day-map-box"><div class="gaode-tabs"><button id="dayGaode" type="button" class="on">高德地点</button><button id="dayRoute" type="button">高德参考路线</button><button id="dayLocal" type="button">行程示意</button><a id="dayOpen" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer">高德打开 ↗</a></div><select id="dayAmapSpot" aria-label="选当天地点"></select><div class="day-map-stage"><div id="rmap"></div><iframe class="gaode-frame" id="dayFrame" title="高德当日地图" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen hidden></iframe></div><p class="gaode-status" id="dayAmapStatus"></p><div class="gaode-day-links" id="dayAmapLinks"></div></div></div>
+<div class="bar noteinfo"><span class="sub">高德地点可直接查地址和导航；参考路线按现有点位算路，未明确的村落和餐厅落客点请核准。切换日期、方案及餐厅后同步更新。</span><button class="stop" id="dayMap">当天地图</button></div>
 <div id="meals"></div><details><summary>餐厅怎么选，价格怎么看</summary><p>优先看沿途能落客、七人方便分菜、口味能调整的店。大众点评提供门店、分类、评价量及页面人均。小红书补充食客点过的菜、停留时间和不便之处。只核到片区的体验单独标注。未能核对全部点评正文，不用星级代替判断。</p><p>点照片可放大并查看出处。标有「周边环境」的照片只展示所在区域，「菜系参考」展示同类菜式，两者均未核实为该店实拍。点击店名看口碑与出处。人均不等于套餐报价，节日营业、余桌和接驳要先确认。餐厅选择与景点收藏只保存在当前浏览器。</p></details></section></main>
 <footer class="sub">冬季家庭版 · 2026 年 12 月 25 日整理　｜　照片与笔记归各原作者所有，点景点或餐厅查看出处。票价、开放、接驳及预约均以出行当日为准。</footer>
 </div><dialog id="modal"><button class="close" aria-label="关闭" onclick="this.parentNode.close()">×</button><div class="inner" id="modalbody"></div></dialog><dialog id="light"><button class="close" aria-label="关闭照片" onclick="this.parentNode.close()">×</button><div id="photo"></div></dialog>
@@ -92,7 +98,7 @@ const navNames={forest:'腾冲 林家铺监测站',banyan:'瑞丽 芒令独树�
 function showPlace(id){
  let p=by(id),cover=p.refs.find(k=>S[k][8]===p.cover),search=navNames[id]||p.region+' '+p.name.split(/ · | \/ /)[0],label=p.coords?.precision==='POI'?'参考点位':'区域示意';
  let special={ginkgo:'图片为盛景回顾，非本周叶况',mori:'瑞丽多站拼图，非完整步道',ruili:'瑞丽一日游多站拼图',qinghua:'观鸟特写，非湖景全貌',blackfish:'猴群提醒，非全程路况',tea:'暂评 · 仅一篇明确到访体验馆',forest:'只评林家铺方向'}[id]||'笔记封面';
- openModal('<div class="intro"><div>'+photo(cover)+'<br><small>'+special+' · '+esc(S[cover][1])+'</small></div><div><small>'+p.region+'　/　'+p.category+'　·　'+label+'</small><h2>'+p.name+'</h2><div class="score">'+p.score+' <small style="display:inline">'+(id==='tea'?'暂评':'综合分')+' / 100</small></div><p style="margin-top:12px"><b>'+p.lead+'</b></p></div></div><div class="grades">'+['体验 30%','长辈 25%','景色 20%','人文 15%','交通 10%'].map((s,i)=>'<div>'+s+'<b>'+p.nums[i]+'/10</b></div>').join('')+'</div><p>'+p.reason+'</p><p class="tip" style="margin:16px 0">单程 '+p.drive+'　·　建议停留 '+p.duration+'<br>'+p.walking+'</p><div class="actions"><button class="btn" data-like="'+id+'">'+(fav.has(id)?'取消收藏':'收藏景点')+'</button><button class="chip" data-locate="'+id+'">地图定位</button>'+link('https://uri.amap.com/search?keyword='+encodeURIComponent(search)+'&callnative=1','高德搜索')+link(xhs(search+' 12月 实拍'),'更多冬季实拍')+'</div><h3 style="margin:26px 0 8px">小红书笔记 · '+fresh(p)+' 篇新读'+(p.refs.length>fresh(p)?'，另附 '+(p.refs.length-fresh(p))+' 篇前稿':'')+'</h3><p class="sub">按这次出游的参考价值点评。点照片放大，原文打不开可用标题搜索。</p>'+p.refs.map(note).join(''))
+ openModal('<div class="intro"><div>'+photo(cover)+'<br><small>'+special+' · '+esc(S[cover][1])+'</small></div><div><small>'+p.region+'　/　'+p.category+'　·　'+label+'</small><h2>'+p.name+'</h2><div class="score">'+p.score+' <small style="display:inline">'+(id==='tea'?'暂评':'综合分')+' / 100</small></div><p style="margin-top:12px"><b>'+p.lead+'</b></p></div></div><div class="grades">'+['体验 30%','长辈 25%','景色 20%','人文 15%','交通 10%'].map((s,i)=>'<div>'+s+'<b>'+p.nums[i]+'/10</b></div>').join('')+'</div><p>'+p.reason+'</p><p class="tip" style="margin:16px 0">单程 '+p.drive+'　·　建议停留 '+p.duration+'<br>'+p.walking+'</p><div class="actions"><button class="btn" data-like="'+id+'">'+(fav.has(id)?'取消收藏':'收藏景点')+'</button><button class="chip" data-locate="'+id+'">高德地图定位</button>'+link(amapPlaceLink(p),'高德地址 / 导航')+link(xhs(search+' 12月 实拍'),'更多冬季实拍')+'</div><h3 style="margin:26px 0 8px">小红书笔记 · '+fresh(p)+' 篇新读'+(p.refs.length>fresh(p)?'，另附 '+(p.refs.length-fresh(p))+' 篇前稿':'')+'</h3><p class="sub">按这次出游的参考价值点评。点照片放大，原文打不开可用标题搜索。</p>'+p.refs.map(note).join(''))
 }
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
  if(d.id)showPlace(d.id);
@@ -154,7 +160,7 @@ const shortName=p=>p.id==='paper'?'界头造纸博物馆':p.id==='forest'?'高�
 function openFood(id){
  let r=foodBy(id),q=(r.region==='和顺'?'腾冲 和顺':r.region)+' '+r.name,occ=[];
  days.forEach((d,i)=>[0,1].forEach(j=>{if(d[6+j].includes(id)||(i===3&&!j&&id==='wild'&&split))occ.push('<button class="chip" data-jump="'+i+'">'+d[0].split(' ')[0]+(j?' 晚餐':' 午餐')+'</button>')}));
- openModal('<span class="tag weak">'+r.area+' · '+r.precision+'</span><h2>'+r.name+'</h2><p>'+r.address+'</p>'+pair(r,true)+'<div class="priceband"><strong>'+cost(r)+'</strong>'+(r.price?'<span>七人约 ¥'+r.price*7+'，按点评人均估算</span>':'<span>先询七人菜单与报价</span>')+'</div><h3>怎么点</h3><p>'+r.food+'</p><p class="tip">'+r.why+'</p><div class="actions"><button class="btn" data-where="'+id+'">地图定位</button>'+link('https://uri.amap.com/search?keyword='+encodeURIComponent(q)+'&callnative=1','高德找店')+(r.phone?'<a href="tel:'+r.phone+'">电话 '+r.phone+'</a>':'')+'</div><h3>核对门店与口碑</h3><p>'+r.detail+'</p><p class="sub">'+(r.url?(r.shop?'大众点评 · '+esc(r.shop)+(r.count?' · '+r.count.toLocaleString()+' 条评价':' · 未列评价数'):'大众点评门店相册'):'未核到独立点评门店')+'</p><div class="actions">'+(r.url?link(r.url,'打开大众点评'):'')+link(xhs(q),'小红书搜店')+(r.more.length?link(r.more[0],'位置或门店资料'):'')+'</div>'+r.xposts.map(([a,t,u])=>'<p class="citation">'+link(u,'小红书 · '+esc(a)+'　'+esc(t))+'</p>').join('')+'<h3 style="margin-top:22px">可选餐次</h3><div class="actions">'+(occ.join('')||(id==='wild'?'<button class="chip" data-gohike="1">查看 12.30 方案一 · 徒步组</button>':''))+'</div><p class="sub">价格与评价数为整理时的页面信息。近似点只说明所在片区，出发前请核对营业、停车和七人同桌。</p>')
+ openModal('<span class="tag weak">'+r.area+' · '+r.precision+'</span><h2>'+r.name+'</h2><p>'+r.address+'</p>'+pair(r,true)+'<div class="priceband"><strong>'+cost(r)+'</strong>'+(r.price?'<span>七人约 ¥'+r.price*7+'，按点评人均估算</span>':'<span>先询七人菜单与报价</span>')+'</div><h3>怎么点</h3><p>'+r.food+'</p><p class="tip">'+r.why+'</p><div class="actions"><button class="btn" data-where="'+id+'">高德地图定位</button>'+link(amapPlaceLink(r),'高德地址 / 导航')+(r.phone?'<a href="tel:'+r.phone+'">电话 '+r.phone+'</a>':'')+'</div><h3>核对门店与口碑</h3><p>'+r.detail+'</p><p class="sub">'+(r.url?(r.shop?'大众点评 · '+esc(r.shop)+(r.count?' · '+r.count.toLocaleString()+' 条评价':' · 未列评价数'):'大众点评门店相册'):'未核到独立点评门店')+'</p><div class="actions">'+(r.url?link(r.url,'打开大众点评'):'')+link(xhs(q),'小红书搜店')+(r.more.length?link(r.more[0],'位置或门店资料'):'')+'</div>'+r.xposts.map(([a,t,u])=>'<p class="citation">'+link(u,'小红书 · '+esc(a)+'　'+esc(t))+'</p>').join('')+'<h3 style="margin-top:22px">可选餐次</h3><div class="actions">'+(occ.join('')||(id==='wild'?'<button class="chip" data-gohike="1">查看 12.30 方案一 · 徒步组</button>':''))+'</div><p class="sub">价格与评价数为整理时的页面信息。近似点只说明所在片区，出发前请核对营业、停车和七人同桌。</p>')
 }
 const photoLabel=(o,i)=>o.type|| (i?(o.exact?'本店菜品':'菜系参考'):(o.exact?'现场环境':'周边环境'));
 function pair(r,large=false){
@@ -167,7 +173,7 @@ function showDish(id,index){
 }
 function mealCard(r,k,j,selected,fixed=false){
  const id=r.id;
- return '<article class="mealcard '+(selected?'chosen':'')+'">'+pair(r)+'<button class="foodmain" data-food="'+id+'"><div class="bar"><small>'+(fixed?'徒步组':k===0?'首选':'备选 '+k)+' · '+r.area+'</small><b class="money">'+cost(r)+'</b></div><h3>'+r.name+'</h3><p>'+r.food+'</p><p class="sub">'+r.why+'</p></button><div class="bar"><button class="stop" data-food="'+id+'">口碑与导航</button>'+(fixed?'<small>下山后用餐</small>':'<button class="chip '+(selected?'on':'')+'" data-pick="'+id+'" data-slot="'+j+'" aria-pressed="'+selected+'">'+(selected?'✓ 已选':'选这家')+'</button>')+'</div></article>'
+ return '<article class="mealcard '+(selected?'chosen':'')+'">'+pair(r)+'<button class="foodmain" data-food="'+id+'"><div class="bar"><small>'+(fixed?'徒步组':k===0?'首选':'备选 '+k)+' · '+r.area+'</small><b class="money">'+cost(r)+'</b></div><h3>'+r.name+'</h3><p>'+r.food+'</p><p class="sub">'+r.why+'</p></button><div class="bar"><button class="stop" data-food="'+id+'">口碑</button>'+link(amapPlaceLink(r),'高德地址 ↗')+(fixed?'<small>下山后用餐</small>':'<button class="chip '+(selected?'on':'')+'" data-pick="'+id+'" data-slot="'+j+'" aria-pressed="'+selected+'">'+(selected?'✓ 已选':'选这家')+'</button>')+'</div></article>'
 }
 function mealRow(i,j){
  let d=days[i],sel=choose(i,j);if(!sel)return '';
@@ -220,7 +226,7 @@ function drawRoute(){
 function showDay(){showPlan();
  let i=active,d=days[i];document.querySelectorAll('[data-day]').forEach(b=>{b.classList.toggle('on',+b.dataset.day===i);b.setAttribute('aria-pressed',String(+b.dataset.day===i))});
  $('day').innerHTML='<small>'+d[0]+' · '+(i>=2&&i<=5?'九座包车第 '+(i-1)+' 天':'不占包车日')+'</small><h3>'+d[2]+'</h3>'+(book&&(i===0||i===6)?'<b>'+esc(book[i===0?1:2])+'</b>':'')+times(i).map(s=>'<p><b>'+s.split('｜')[0]+'</b>　'+s.split('｜')[1]+'</p>').join('')+'<p class="tip">'+d[5]+'</p><div class="items">'+route().map((p,k)=>'<button class="stop" '+(p.eat?'data-food':'data-id')+'="'+p.id+'">' +routeTag(p,k)+' · '+shortName(p)+'</button>').join('')+'</div>';
- $('meals').innerHTML=mealRow(i,0)+mealRow(i,1);$('dayMap').innerText='在全景地图看当天选项';drawRoute();
+ $('meals').innerHTML=mealRow(i,0)+mealRow(i,1);$('dayMap').innerText='在全景地图看当天选项';drawRoute();dayRefreshGaode();
 }
 $('logExport').onclick=exportDriver;
 function pins(){
@@ -246,16 +252,16 @@ function refresh(){showPlan();
  shown=data.filter(p=>(scope==='all'||inDay(+scope,p.id))&&(filter==='全部'||(filter==='收藏'?fav.has(p.id):filter==='少爬坡'?!p.eat&&p.nums[1]>=8:filter==='保山方向'?['潞江坝','保山','龙陵'].includes(p.region):filter==='和顺'?p.region==='和顺'||p.id==='heshun':filter==='腾冲'?['腾冲','和顺','界头'].includes(p.region):filter===p.region))&&[p.name,p.region,p.area,p.category,p.lead,p.food,p.address,p.reason].join('').includes(query)).sort((a,b)=>{if(a.eat&&b.eat)return sort==='budget'?(a.price||900)-(b.price||900):0;if(a.eat||b.eat)return a.eat?1:-1;let i={family:1,view:2,culture:3}[sort];return (i?b.nums[i]-a.nums[i]:0)||b.score-a.score});
  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('on',b.dataset.filter===filter));document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind===kind));$('scope').value=scope;$('sort').value=sort;
  let n=shown.filter(z=>z.eat).length;$('count').innerText=(shown.length-n)+' 处景点 · '+n+' 家餐厅';
- $('list').innerHTML=shown.map(row).join('')||'<div class="empty">没有匹配结果。<button class="stop" id="clear">查看全部</button></div>';
- $('list').scrollTop=0;fit()
+ $('list').innerHTML=shown.map(p=>'<div class="atlas-entry">'+row(p)+'<button class="gaode-mini" data-amap-spot="'+p.id+'">高德查地址</button></div>').join('')||'<div class="empty">没有匹配结果。<button class="stop" id="clear">查看全部</button></div>';
+ $('list').scrollTop=0;fit();if(!$('atlas').hidden)atlasRefreshGaode()
 }
 function resetAtlas(){filter=kind='全部';scope='all';sort='score';$('query').value=query=''}
-function locateSpot(p){if(modal.open)modal.close();resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();switchPage('atlas');map.setView(here(p),p.precision?.includes('示意')?13:15,{animate:false});pins();layers.eachLayer(m=>{if(m.options.title?.startsWith(p.name+' ·'))m.openTooltip()})}
+function locateSpot(p){if(modal.open)modal.close();resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();switchPage('atlas');map.setView(here(p),p.precision?.includes('示意')?13:15,{animate:false});pins();atlasShowPlace(p);layers.eachLayer(m=>{if(m.options.title?.startsWith(p.name+' ·'))m.openTooltip()})}
 function switchPage(page,scroll=true){
  for(let s of ['logistics','atlas','days'])$(s).hidden=s!==page;
  document.querySelectorAll('nav a').forEach(el=>{el.classList.toggle('current',el.hash==='#'+page);if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  try{history.replaceState(null,'','#'+page)}catch{}
- if(page==='atlas'){map.invalidateSize();fit()}if(page==='days'){rmap.invalidateSize();showDay()}
+ if(page==='atlas'){map.invalidateSize();fit();atlasRefreshGaode()}if(page==='days'){rmap.invalidateSize();showDay()}
  if(scroll)window.scrollTo({top:0,behavior:'instant'})
 }
 function dayFocus(i){active=i;showDay();let el=$('tabs').children[i];$('tabs').scrollLeft=el.offsetLeft-$('tabs').offsetLeft-15}
@@ -267,16 +273,103 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
  if(d.plan){changePlan(d.plan);return}
  if(d.zoom){showDish(d.zoom,+d.index);return}
  if(d.jumpplan||d.gohike){if(modal.open)modal.close();if(d.gohike)changePlan('split');switchPage('days');dayFocus(3);$('tabs').scrollIntoView({block:'center'});return}
+ if(d.amapSpot){atlasShowPlace(lookup(d.amapSpot));return}
  if(d.food)openFood(d.food);
  if(d.where)locateSpot(foodBy(d.where));
  if(d.pick){picked[key(active,+d.slot)]=d.pick;put('dinner5',picked);let top=b.getBoundingClientRect().top;showDay();let newB=document.querySelector('[data-slot="'+d.slot+'"][data-pick="'+d.pick+'"]');if(newB)window.scrollBy({top:newB.getBoundingClientRect().top-top,behavior:'instant'})}
  if(d.jump!==undefined){modal.close();switchPage('days');dayFocus(+d.jump);$('meals').scrollIntoView()}
- if(d.kind){kind=d.kind;sort='score';if(['少爬坡','收藏'].includes(filter))filter='全部';refresh()}
- if(d.filter){filter=d.filter;if(['少爬坡','收藏'].includes(filter))kind='景点';refresh()}
+ if(d.kind){atlasFocus=null;atlasLive=null;kind=d.kind;sort='score';if(['少爬坡','收藏'].includes(filter))filter='全部';refresh()}
+ if(d.filter){atlasFocus=null;atlasLive=null;filter=d.filter;if(['少爬坡','收藏'].includes(filter))kind='景点';refresh()}
  if(b.id==='clear'){resetAtlas();refresh()}
  if(d.locate)locateSpot(by(d.locate));
  if(d.day!==undefined)dayFocus(+d.day)
 });
+
+// Public Gaode POI IDs verified against their exact published names and addresses.
+// For other places use a city-scoped live search, not an invented address or pin.
+const AMAP_POI={heshun:'B036B005AX',paper:'B0FFIGBAC8',lotus:'B036B0NDJX',gold:'B02B4008ET',tree:'B02B40MF07',papermeal:'B0FFJXJI3Q',teafood:'B0IUUBH67K',dai:'B02B40M9XV',meng:'B0FFGCX1QB',niu:'B0FFHEOWBF',mom:'B0FFHA00TZ',pin:'B0FFJM3QP4'};
+const AMAP_COORDS={paper:[98.679733,25.437108],niu:[98.457636,25.008412],mom:[98.454018,25.006511]};
+const AMAP_NAMES={heshun:'和顺古镇景区',teasea:'大地茶海森林康养基地',bapai:'坝派巨泉',lotus:'荷花温泉',camellia:'和睦茶花民俗文化体验馆',forest:'林家铺监测站',paper:'高黎贡手工造纸博物馆',papermeal:'结香人家龙氏非遗古纸传承体验馆',xinzhai:'以弗咖啡庄园 新寨村',coffee:'比顿咖啡产业文化园',biton:'比顿咖啡产业文化园',wild:'五道溪大本营 荒野厨房',gold:'勐焕大金塔',silver:'勐焕银塔',tree:'树包塔',pin:'品德宏 金塔店',flower:'和睦村 茶花宴',folk:'和睦村民俗文化体验馆',hotel:'縂理大院 刘家大院',airport:'腾冲驼峰机场 T2',ba:'傣故里花园餐厅 坝派',xi:'坝派溪谷曼傣餐厅',fang:'小芳傣味园 潞江坝',huke:'乎壳咖啡庄园 一坝餐厅'};
+const AMAP_CENTERS={'530581':[98.496,25.023],'533103':[98.58,24.44],'533102':[97.85,24.015],'530502':[99.168,25.12],'530523':[98.69,24.58]};
+const amapCity=p=>p.region==='芒市'?'533103':p.region==='瑞丽'?'533102':p.region==='龙陵'?'530523':['保山','潞江坝'].includes(p.region)?'530502':'530581';
+function amapName(p){return AMAP_NAMES[p.id]|| (p.eat?p.name: (navNames[p.id]||p.name).split(' · ')[0].split(' / ')[0])}
+function amapURL(host,path,params){let u=new URL(path,host);for(let [k,v] of Object.entries(params))if(v!==undefined&&v!==null&&v!=='')u.searchParams.set(k,String(v));return u.href}
+function amapURI(path,params){return amapURL('https://uri.amap.com',path,{...params,src:'tengchong-travel-guide',callnative:1})}
+function amapEmbed(path,params){return amapURL('https://www.amap.com','/ssr/embed/'+path,{...params,platform:'pc',src:'tengchong-travel-guide'})}
+function amapSearchLink(keyword,city){return amapURI('/search',{keyword,city,view:'map'})}
+function amapPlaceLink(p){return AMAP_POI[p.id]?amapURI('/poidetail',{poiid:AMAP_POI[p.id]}):amapSearchLink(amapName(p),amapCity(p))}
+function amapSearchEmbed(keyword,city,center=AMAP_CENTERS[city]){return amapEmbed('search',{keyword,city,lng:center[0],lat:center[1],zoom:13})}
+function amapPlaceEmbed(p){return AMAP_POI[p.id]?amapEmbed('place',{id:AMAP_POI[p.id],zoom:16}):amapSearchEmbed(amapName(p),amapCity(p))}
+function gcj(p){
+ if(AMAP_COORDS[p.id])return AMAP_COORDS[p.id];
+ if(p.coords?.system==='gcj02')return [p.coords.lng,p.coords.lat];
+ let [lat,lng]=here(p);
+ // Invert existing WGS conversion iteratively to align the local reference on Gaode.
+ let x=lng,y=lat;
+ for(let i=0;i<3;i++){let [wy,wx]=toWgs({lng:x,lat:y,system:'gcj02'});x+=lng-wx;y+=lat-wy}
+ return [x,y]
+}
+const externalMap=(id,url)=>{let f=$(id);if(f.getAttribute('src')!==url)f.setAttribute('src',url)};
+let atlasMode='gaode',atlasFocus=null,atlasLive=null,dayMode='gaode',daySpot='',dayGroup='a',dayStamp='';
+function atlasToggle(mode){atlasMode=mode;let live=mode==='gaode';$('atlasFrame').hidden=!live;$('atlasGaode').classList.toggle('on',live);$('atlasLocal').classList.toggle('on',!live);document.querySelector('.mapcontrol').hidden=live;document.querySelector('.mapkey').hidden=live;if(!live){map.invalidateSize();fit()}}
+function atlasShowPlace(p){if(!p)return;atlasFocus=p;atlasLive=null;atlasToggle('gaode');$('gaodeKeyword').value=amapName(p);$('gaodeCity').value=amapCity(p);externalMap('atlasFrame',amapPlaceEmbed(p));$('atlasOpen').href=amapPlaceLink(p);$('mapmsg').textContent=(AMAP_POI[p.id]?'已匹配高德地点，可查看地址及路线。':'高德按城市查询同名地点；请核对地址、门店及入口，未核实点位不会当作确切地址。')+' 若加载失败，请切换本地底图。'}
+function atlasRefreshGaode(){
+ if(atlasMode==='local')return;
+ if(atlasFocus&&shown.some(p=>p.id===atlasFocus.id)){atlasShowPlace(atlasFocus);return}
+ if(atlasLive){let {keyword,city}=atlasLive;externalMap('atlasFrame',amapSearchEmbed(keyword,city));$('atlasOpen').href=amapSearchLink(keyword,city);return}
+ atlasFocus=null;
+ if(query&&shown.length===1){atlasShowPlace(shown[0]);return}
+ let city=filter==='芒市'?'533103':filter==='瑞丽'?'533102':filter==='保山方向'?'530502':scope==='5'?'533103':scope==='4'?'530502':'530581';
+ let center=AMAP_CENTERS[city],zoom=filter==='全部'&&scope==='all'?9:12;
+ if(zoom===9)center=[98.55,24.88];
+ if(query){externalMap('atlasFrame',amapSearchEmbed(query,city));$('atlasOpen').href=amapSearchLink(query,city)}
+ else{externalMap('atlasFrame',amapEmbed('view',{lng:center[0],lat:center[1],zoom}));$('atlasOpen').href=amapSearchLink(filter==='全部'?'景点':filter,city)}
+ $('mapmsg').textContent='高德地图提供真实道路和地点。点右侧「高德查地址」即可定位本攻略地点；切换「行程点位」查看全部精选点位和评分。若网络较慢，可切换本地底图。';
+}
+$('atlasGaode').onclick=()=>{atlasToggle('gaode');atlasRefreshGaode()};
+$('atlasLocal').onclick=()=>atlasToggle('local');
+$('gaodeSearch').onsubmit=e=>{e.preventDefault();let keyword=$('gaodeKeyword').value.trim(),city=$('gaodeCity').value;if(!keyword)return;atlasLive={keyword,city};atlasFocus=null;atlasToggle('gaode');atlasRefreshGaode();$('mapmsg').textContent='高德实时搜索：'+keyword+'。点击地图结果核对准确地址及路线；地图外也可直接打开高德。'};
+$('query').addEventListener('input',()=>{atlasFocus=null;atlasLive=null;atlasRefreshGaode()});
+$('scope').addEventListener('change',()=>{atlasFocus=null;atlasLive=null;atlasRefreshGaode()});
+function daySpots(){let points=route();let hotel={id:'hotel',name:'縂理大院（住宿）',region:'腾冲',lat:25.009,lng:98.458};let airport={id:'airport',name:'腾冲驼峰机场 T2',region:'腾冲',lat:24.938,lng:98.481};if(active===0||active===6)return [airport,hotel,...points.filter(p=>p.eat)];if(active===1)return [hotel,...points];return points}
+function selectDayPlace(p){if(!p)return;daySpot=p.id;dayMode='gaode';$('dayAmapSpot').value=p.id;dayToggle();externalMap('dayFrame',amapPlaceEmbed(p));$('dayOpen').href=amapPlaceLink(p);$('dayAmapStatus').textContent=AMAP_POI[p.id]?'已核对高德地点 ID；地图内可查地址及规划路线。':'高德实时搜索，出发前核对地点、门店及上下车处。';}
+function dayToggle(){let isLocal=dayMode==='local';$('dayFrame').hidden=isLocal;for(let [id,mode] of [['dayGaode','gaode'],['dayRoute','route'],['dayLocal','local']])$(id).classList.toggle('on',mode===dayMode);if(isLocal){rmap.invalidateSize();drawRoute();$('dayAmapStatus').textContent='本地行程示意：连线不代表实际道路。';}}
+function dayRoutePreview(){
+ const points=route();if(active<2||active>5){selectDayPlace(daySpots()[0]);$('dayAmapStatus').textContent=active===1?'和顺步行日：请选择地点，让高德按实际位置规划步行路线。':'接送机：请核对航站楼和酒店接驳点后在高德规划路线。';return}
+ let seq=points;
+ if(active===3&&split){seq=dayGroup==='a'?points.slice(0,3):[points[0],points[3],points[4]]}
+ // Omit meals that only have unconfirmed regional reference pins.
+ const kept=seq.filter((p,i)=>i===0||!p.eat||AMAP_POI[p.id]||p.precision==='门店参考点');
+ if(kept.length<2){selectDayPlace(daySpots()[1]);return}
+ let fmt=p=>gcj(p).map(x=>x.toFixed(6)).join(',')+','+(p.id==='heshun'?'和顺古镇住宿区参考':amapName(p)).replace(/[,;|]/g,' ');
+ let from=fmt(kept[0]),to=fmt(kept[kept.length-1]),via=kept.slice(1,-1).map(fmt).join(';');
+ let url=amapEmbed('dir',{from,to,via,type:'car',policy:1,from_poiid:AMAP_POI[kept[0].id],to_poiid:AMAP_POI[kept[kept.length-1].id]});
+ dayMode='route';dayToggle();externalMap('dayFrame',url);$('dayOpen').href=url;
+ $('dayAmapStatus').textContent='高德参考车路线（不含未确认餐厅，部分景点为区域参考，不含最终返程）。请逐个查地址、确认实际入口。'+(active===3&&split?' 当前：'+(dayGroup==='a'?'茶花村组':'徒步组')+'。':'');
+}
+function dayRefreshGaode(){
+ let points=daySpots(),stamp=[active,split,...points.map(p=>p.id)].join('|'),changed=stamp!==dayStamp;dayStamp=stamp;
+ if(changed){
+ $('dayAmapSpot').innerHTML=points.map(p=>'<option value="'+p.id+'">'+esc(p.name)+(AMAP_POI[p.id]?' · 已匹配高德':' · 查地点')+'</option>').join('');
+ $('dayAmapLinks').innerHTML=points.map(p=>'<a class="gaode-mini" target="_blank" rel="noopener noreferrer" href="'+esc(amapPlaceLink(p))+'">'+esc(shortName(p))+'</a>').join('');
+ if(active===3&&split)$('dayAmapLinks').insertAdjacentHTML('afterbegin','<button class="gaode-mini" id="groupA">茶花村组路线</button><button class="gaode-mini" id="groupB">徒步组路线</button>');
+ if($('groupA'))$('groupA').onclick=()=>{dayGroup='a';dayRoutePreview()};
+ if($('groupB'))$('groupB').onclick=()=>{dayGroup='b';dayRoutePreview()};
+ if(!points.some(p=>p.id===daySpot)||changed)daySpot=(active>=2&&active<=5?points.find(p=>p.id!=='heshun'&&!p.eat):points[0])?.id||points[0].id;
+ $('dayAmapSpot').value=daySpot;
+ }
+ if($('days').hidden)return;
+ if(dayMode==='route'&&changed)dayRoutePreview();else if(dayMode==='local')dayToggle();else if(dayMode!=='route')selectDayPlace(points.find(p=>p.id===daySpot)||points[0]);
+}
+$('dayAmapSpot').onchange=e=>selectDayPlace(daySpots().find(p=>p.id===e.target.value));
+$('dayGaode').onclick=()=>selectDayPlace(daySpots().find(p=>p.id===daySpot)||daySpots()[0]);
+$('dayRoute').onclick=dayRoutePreview;
+$('dayLocal').onclick=()=>{dayMode='local';dayToggle()};
+// Keep exact locations consistent for the locally stored reference map as well.
+for(let p of [...P,...R])if(AMAP_COORDS[p.id]){let [lng,lat]=AMAP_COORDS[p.id];p.coords={lng,lat,system:'gcj02',precision:'POI'}}
+if(new URLSearchParams(location.search).get('map')==='local'){atlasMode='local';dayMode='local'}
+atlasToggle(atlasMode);
+
 refresh();showDay();
 switchPage(['atlas','logistics','days'].includes(location.hash.slice(1))?location.hash.slice(1):'days',false);
 window.addEventListener('resize',()=>{if(!$('atlas').hidden){map.invalidateSize();fit()}if(!$('days').hidden){rmap.invalidateSize();drawRoute()}});
