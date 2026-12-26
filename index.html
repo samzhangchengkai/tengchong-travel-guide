@@ -197,15 +197,15 @@ body.atlas-open-body{overflow:hidden}
 .map-list-float svg{width:22px;height:22px}
 #atlas.atlas-map-open .map-preview{flex:0 0 auto;position:relative;z-index:701;padding:4px 0 8px;background:#f6f9f5;border-top:1px solid #dce6de;box-shadow:0 -2px 9px #1233211a}
 .preview-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:#577064;padding:3px 14px;gap:9px}
-.map-cards{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;padding:3px 12px 5px;box-sizing:border-box}
+.map-cards{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;padding:3px 12px 5px;box-sizing:border-box}
 .map-cards::-webkit-scrollbar{display:none}
-.map-card{flex:0 0 min(400px,87%);min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:white;border:1px solid #d5e1d7;border-radius:13px;padding:9px;box-shadow:0 1px 4px #223d2819}
+.map-card{flex:0 0 min(400px,87%);min-width:0;height:153px;overflow:hidden;scroll-snap-align:center;scroll-snap-stop:always;background:white;border:1px solid #d5e1d7;border-radius:13px;padding:9px;box-shadow:0 1px 4px #223d2819}
 .map-card.is-selected{border:2px solid #32785e;padding:8px}
-.map-card-main{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:start}
+.map-card-main{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:start;height:87px;overflow:hidden}
 .map-card-img{width:88px;height:82px;object-fit:cover;border-radius:8px;background:#e4ede5}
 .map-card-imgpair{display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:88px;height:82px}
 .map-card-imgpair img{width:100%;height:82px;object-fit:cover;border-radius:6px}
-.map-card h3{font-size:17px;line-height:1.3;margin:0 0 4px;color:#193f34;white-space:normal}
+.map-card h3{font-size:17px;line-height:1.3;margin:0 0 4px;color:#193f34;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .map-card .mini-meta{font-size:13px;color:#5d7064;margin:0 0 3px}
 .map-card .mini-desc{font-size:13px;line-height:1.38;margin:0;color:#405d4c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .map-card-actions{display:flex;align-items:center;gap:7px;justify-content:space-between;margin-top:8px}
@@ -711,4 +711,4 @@ switchPage(['atlas','logistics','hotel','days'].includes(location.hash.slice(1))
 window.addEventListener('resize',()=>{if(isAtlasMapVisible()){map.invalidateSize();fit();window.tcNativeAtlasRefresh?.()}if(!$('days').hidden){rmap.invalidateSize();drawRoute()}});
 
 
-</script><script src="amap-config.js"></script><script src="amap-native.js"></script></body></html>
+</script><script src="amap-config.js"></script><script src="amap-native.js?v=20261226g"></script></body></html>
