@@ -452,14 +452,14 @@ function exportDriver(){
 
 function drawRoute(){
  if(!$('dailyOffline').open)return;
- rl.clearLayers();let points=route(),paths=points.map(here);
+ rl.clearLayers();let points=route();points[0]=active===1?hotelPoint():hotelArea();let paths=points.map(here);
  rmap.invalidateSize();rmap.fitBounds(paths,{padding:[48,55],maxZoom:15,animate:false});towns(rmap,rl);
  drawPaths(paths);
  let used=[];points.forEach((p,i)=>{let origin=rmap.latLngToLayerPoint(here(p)),q=origin.clone(),W=rmap.getSize().x,H=rmap.getSize().y;
  for(let j=0;j<48&&used.some(v=>v.distanceTo(q)<36);j++){let a=j*Math.PI/4,s=42*(1+Math.floor(j/8));q=L.point(Math.max(26,Math.min(W-24,origin.x+s*Math.cos(a))),Math.max(26,Math.min(H-28,origin.y+s*Math.sin(a))))}
  used.push(q);let loc=rmap.layerPointToLatLng(q);if(!origin.equals(q))L.polyline([here(p),loc],{color:'#526254',weight:1}).addTo(rl);
  let mark=routeTag(p,i);
- L.marker(loc,{icon:makeIcon(mark,p.eat?'pin dinner':'pin'),title:p.name}).addTo(rl).bindTooltip(esc(p.name)).on('click',()=>p.eat?openFood(p.id):showPlace(p.id))
+ L.marker(loc,{icon:makeIcon(mark,p.eat?'pin dinner':'pin'),title:p.name}).addTo(rl).bindTooltip(esc(p.name)).on('click',()=>['hotel','hotel-pickup'].includes(p.id)?hotelRouteDetail(p):p.eat?openFood(p.id):showPlace(p.id))
  })
 }
 const dayThemes=[
@@ -651,11 +651,15 @@ const LIBRARY={id:'library',name:'和顺图书馆',region:'和顺',coords:{lng:9
 AMAP_POI.library='B036B0N46X';
 AMAP_NAMES.library='和顺图书馆';
 const AIRPORT={id:'airport',name:'腾冲驼峰机场 T2',region:'腾冲',coords:{lng:98.480664,lat:24.935803,system:'gcj02',precision:'航站区参考'}};
-const hotelArea=()=>({...by('heshun'),id:'hotel',name:'和顺住宿区（接驳点待确认）'});
+const hotelArea=()=>({...by('heshun'),id:'hotel-pickup',name:'和顺接驳区（参考，具体点待确认）'});
+const hotelPoint=()=>({id:'hotel',name:'腾冲縂理大院',region:'和顺',coords:{lng:HOTEL_POI.coords[0],lat:HOTEL_POI.coords[1],system:'gcj02',precision:'POI'}});
+function hotelRouteDetail(p){if(p.id==='hotel-pickup'){openModal('<h2>和顺接驳区（参考）</h2><p>这里只用于估算行程，不是确认的上车地点。请以司机或管家发来的接驳定位为准。</p><div class="actions">'+link(amapPlaceLink(hotelPoint()),'查看酒店准确位置')+'</div>')}else{openModal('<h2>腾冲縂理大院</h2><p>和顺古镇水碓社区上一社24号。车辆接驳点以管家或司机确认为准。</p><div class="actions">'+link(amapPlaceLink(hotelPoint()),'高德查看酒店准确位置')+'</div>')}}
 function routePin(p){
  const loc=gcj(p),known=AMAP_COORDS[p.id]||p.coords?.precision==='POI'||p.precision==='门店参考点';
  let name=amapName(p).replace(/[,;|]/g,' ');
- if(p.id==='hotel'||p.id==='heshun')name='和顺住宿区参考';
+ if(p.id==='hotel-pickup')name='和顺接驳区（参考）';
+ else if(p.id==='hotel')name=HOTEL_POI.name;
+ else if(p.id==='heshun')name='和顺古镇参考';
  else if(p.id==='airport')name='驼峰机场航站区参考';
  else if(!known)name+='（参考）';
  return loc.map(x=>Number(x).toFixed(6)).join(',')+','+name;
@@ -666,7 +670,7 @@ function roadURL(points,type='car'){
  return amapEmbed('dir',{from:routePin(from),to:routePin(to),via,type,policy:type==='car'?1:undefined,from_poiid:AMAP_POI[from.id],to_poiid:AMAP_POI[to.id]});
 }
 function routeSequence(points){
- return points.map((p,i)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(amapPlaceLink(p))+'" title="高德查地址">'+esc(p.id==='hotel'?'和顺住宿区':p.id==='airport'?'驼峰机场 T2':shortName(p))+'</a>').join('<span aria-hidden="true"> → </span>');
+ return points.map(p=>p.id==='hotel-pickup'?'<span title="具体接驳点以司机或管家确认为准">和顺接驳区（参考）</span>':'<a target="_blank" rel="noopener noreferrer" href="'+esc(amapPlaceLink(p))+'" title="高德查地址">'+esc(p.id==='hotel'?'腾冲縂理大院':p.id==='airport'?'驼峰机场 T2':shortName(p))+'</a>').join('<span aria-hidden="true"> → </span>');
 }
 let dayRoutePlans=[];
 function routeCard(title,points,driving,type='car',note=''){
@@ -682,21 +686,21 @@ function routeCard(title,points,driving,type='car',note=''){
 }
 function dayRefreshGaode(){
  if($('days').hidden)return;
- dayRoutePlans=[];let points=route(),home=hotelArea(),daily='';
+ dayRoutePlans=[];let points=route(),home=active===1?hotelPoint():hotelArea(),daily='';
  if(active===0){
-  daily=routeCard('接机路线', [AIRPORT,home,...points.filter(p=>p.eat)], [AIRPORT,home], 'car','两批接机同一路线。机场及住宿区仅为接驳参考，晚餐在古镇步行或另安排。');
+  daily=routeCard('接机路线', [AIRPORT,home,...points.filter(p=>p.eat)], [AIRPORT,home], 'car','两批接机同一路线。古镇车辆接驳点以司机或管家确认为准；请在酒店介绍查看准确酒店位置。');
  }else if(active===6){
   daily=routeCard('送机路线',[home,...points.filter(p=>p.eat),AIRPORT],[home,AIRPORT],'car','先确认管家提供的九座车接驳点和 T2 下客点，提前打包不单独绕路。');
  }else if(active===1){
   const l=choose(1,0),d=choose(1,1);
-  daily=routeCard('和顺步行日',[home,LIBRARY,l,home,d,home].filter(Boolean),[home,LIBRARY],'walk','高德显示上午至图书馆的参考步行路线。下午古镇内自由步行，餐厅及住宿地址点名称查看。');
+  daily=routeCard('和顺步行日',[home,LIBRARY,l,home,d,home].filter(Boolean),[home,LIBRARY],'walk','从已核实的縂理大院位置步行至图书馆。下午古镇内自由步行，餐厅及酒店地址点名称查看。');
  }else if(active===3&&split){
   let a=[home,points[1],points[2],home,points[5],home],b=[home,points[3],points[4],home,points[5],home];
   daily=routeCard('A · 茶花村组',a,a,'car','两辆车分组，下午或晚餐回和顺会合。茶花村入口及住宿点待确认。')+
         routeCard('B · 林家铺徒步组',b,b,'car','高德只显示车辆往返林家铺方向，徒步路线请向导现场确认。');
  }else{
   let seq=[home,...points.slice(1),home];
-  daily=routeCard('当天往返路线',seq,seq,'car','从和顺住宿区出发并返回；高德显示参考驾车路线，部分景点为区域点位。');
+  daily=routeCard('当天往返路线',seq,seq,'car','从和顺接驳区出发并返回；接驳点以司机或管家确认为准，高德显示参考驾车路线。');
  }
  // Only replace if the current selection has changed, so resizing and returning won't reload Gaode.
  if($('dailyRoutes').dataset.render!==daily){window.tcNativeDestroyDay?.();$('dailyRoutes').innerHTML=daily;$('dailyRoutes').dataset.render=daily}window.tcNativeDayRefresh?.(dayRoutePlans);
@@ -759,4 +763,4 @@ switchPage(['atlas','logistics','hotel','days'].includes(location.hash.slice(1))
 window.addEventListener('resize',()=>{if(isAtlasMapVisible()){map.invalidateSize();fit();window.tcNativeAtlasRefresh?.()}if(!$('days').hidden){rmap.invalidateSize();drawRoute()}});
 
 
-</script><script src="amap-config.js"></script><script src="amap-native.js?v=20261226h"></script></body></html>
+</script><script src="amap-config.js"></script><script src="amap-native.js?v=20261226k"></script></body></html>

@@ -38,9 +38,10 @@
   const loc=p=>gcj(p);
   const ll=p=>new AM.LngLat(...loc(p));
   const valid=p=>{try {const c=loc(p);return c.length===2&&c.every(Number.isFinite)&&c[0]>95&&c[0]<102&&c[1]>22&&c[1]<29;}catch{return false;}};
-  const exact=p=>!['hotel','airport'].includes(p.id)&&!!(AMAP_COORDS[p.id]||p.coords?.precision==='POI'||p.precision==='门店参考点');
+  const exact=p=>!['hotel-pickup','airport'].includes(p.id)&&!!(AMAP_COORDS[p.id]||p.coords?.precision==='POI'||p.precision==='门店参考点');
   const detail=p=>{
-    if(p.id==='hotel'||p.id==='airport'||p.id==='library'){
+    if(['hotel','hotel-pickup'].includes(p.id)){hotelRouteDetail(p);return;}
+    if(p.id==='airport'||p.id==='library'){
       openModal('<h2>'+esc(p.name)+'</h2><p class="sub">请在高德核对实际地址、入口和接驳地点。</p><div class="actions">'+link(amapPlaceLink(p),'高德查地址 / 导航')+'</div>');
     }else if(p.eat)openFood(p.id);else if(by(p.id))showPlace(p.id);
   };
@@ -168,8 +169,8 @@
       addControls(nmap);
       const routeLine=new AM.Polyline({path:rr.path,strokeColor:'#16705b',strokeWeight:6,strokeOpacity:.92,isOutline:true,outlineColor:'#fff',borderWeight:1.5,lineJoin:'round',zIndex:40});
       const marks=pts.map(({p,i})=>{
-        const label=p.id==='hotel'?'宿':p.id==='airport'?'机':p.eat?'餐':String(i);
-        const name=(p.id==='hotel'?'和顺住宿区':shortName(p))+(exact(p)?'':' · 参考');
+        const label=['hotel','hotel-pickup'].includes(p.id)?'宿':p.id==='airport'?'机':p.eat?'餐':String(i);
+        const name=(p.id==='hotel'?'腾冲縂理大院':p.id==='hotel-pickup'?'和顺接驳区':shortName(p))+(exact(p)?'':' · 参考');
         return marker(p,createPin(p,label,true),()=>detail(p),name);
       });
       nmap.add([routeLine,...marks]);nmap.setFitView([routeLine,...marks],true,[50,50,50,50],15);
@@ -192,28 +193,9 @@
       if(gen!==routeGeneration)break;
     }
   };
-  let hotelLookup;
-  async function resolveHotel(){
-    if(typeof HOTEL_POI!=='undefined'&&HOTEL_POI)return;
-    if(hotelLookup)return hotelLookup;
-    hotelLookup=(async()=>{
-      const am=await loadSdk();
-      await new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(new Error('PlaceSearch plugin timeout')),12000);am.plugin('AMap.PlaceSearch',()=>{clearTimeout(timer);resolve()})});
-      const ps=new am.PlaceSearch({city:'530581',citylimit:true,pageSize:10,pageIndex:1,extensions:'base'});
-      const run=(q)=>new Promise(resolve=>{const timer=setTimeout(()=>resolve([]),10000);ps.search(q,(status,result)=>{clearTimeout(timer);resolve(status==='complete'?(result?.poiList?.pois||[]):[])})});
-      const norm=x=>String(x||'').replace(/縂|總/g,'总').replace(/\s/g,'');
-      for(const query of ['腾冲縂理大院','总理大院']){
-        const results=await run(query);
-        const candidate=results.find(v=>norm(v.name).includes('总理大院')&&v.id&&v.location&&(/水碓|和顺|尹家坡|刘家/.test(v.address||'')||v.adcode==='530581'||v.citycode==='0875'));
-        if(candidate){let loc=candidate.location;const coords=[Number(loc.lng??loc.getLng?.()),Number(loc.lat??loc.getLat?.())];if(coords.every(Number.isFinite)){setHotelPoi({id:candidate.id,name:candidate.name,coords,address:candidate.address||''});return;}}
-      }
-    })().catch(()=>{}).finally(()=>{hotelLookup=null});
-    return hotelLookup;
-  }
   window.tcNativePage=page=>{
     if(page==='atlas'&&atlasVisible())showAtlas();
     if(page==='days')window.tcNativeDayRefresh(dayRoutePlans);
-    if(page==='hotel')resolveHotel();
   };
   window.tcNativePage(!get('hotel').hidden?'hotel':get('atlas').hidden?'days':'atlas');
 })();
