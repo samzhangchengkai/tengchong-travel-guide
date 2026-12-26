@@ -113,7 +113,7 @@
       atlas.on('zoomend',atlasPins);atlas.on('moveend',atlasPins);
       fitPoints(atlas,shown);atlasPins();
       get('mapmsg').textContent='高德底图 · 虚线为片区参考';
-    })().catch(()=>{if(atlas)try{atlas.destroy()}catch{};atlas=null;atlasReady=false;get('nativeAtlas').hidden=true;}).finally(()=>{atlasInit=null;});
+    })().catch(()=>{if(atlas)try{atlas.destroy()}catch{};atlas=null;atlasReady=false;get('nativeAtlas').hidden=true;if(atlasVisible())ensureLocalBase(map);}).finally(()=>{atlasInit=null;});
     return atlasInit;
   }
   window.tcNativeAtlasRefresh=()=>{if(atlasVisible())showAtlas()};
@@ -157,8 +157,8 @@
     return out;
   }
   async function drawNativeDay(plan,card,gen){
-    const el=card.querySelector('.native-route-map');if(!el||routeMaps.has(card)||!card.isConnected||gen!==routeGeneration)return;
-    await loadSdk();if(gen!==routeGeneration||!card.isConnected||get('days').hidden||routeMaps.has(card))return;
+    const el=card.querySelector('.native-route-map');if(!el||routeMaps.has(card)||!card.isConnected||gen!==routeGeneration)return false;
+    await loadSdk();if(gen!==routeGeneration||!card.isConnected||get('days').hidden||routeMaps.has(card))return false;
     el.hidden=false;
     const pts=byRouteStop(plan),center=loc(pts[0].p);
     const nmap=new AM.Map(el,{center,zoom:11,viewMode:'2D',resizeEnable:true,scrollWheel:false,showIndoorMap:false});
@@ -179,23 +179,16 @@
       const existing=field.querySelector('.native-route-metric');if(existing)existing.remove();
       const metric=document.createElement('strong');metric.className='native-route-metric';
       const vals=[];if(Number(rr.distance)>0)vals.push((Number(rr.distance)/1000).toFixed(1)+' 公里');if(Number(rr.time)>0){const mins=Math.round(Number(rr.time)/60);vals.push((mins>=60?Math.floor(mins/60)+' 小时 ':'')+(mins%60)+' 分钟');}
-      metric.textContent=vals.length?'高德估算 '+vals.join(' / ')+'。':'高德参考路线。';field.prepend(metric);
+      metric.textContent=vals.length?'高德估算 '+vals.join(' / ')+'。':'高德参考路线。';field.prepend(metric);return true;
     }catch{
       if(routeMaps.get(card)===nmap){try{nmap.destroy()}catch{};routeMaps.delete(card);}
-      el.hidden=true; // existing working keyless iframe remains visible
+      el.hidden=true;return false; // keyless iframe starts on demand
     }
   }
-  window.tcNativeDayRefresh=async plans=>{
-    if(get('days').hidden||!plans?.length)return;
-    const gen=routeGeneration, cards=[...get('dailyRoutes').querySelectorAll('.daily-route')];
-    for(let i=0;i<plans.length;i++){
-      try{await drawNativeDay(plans[i],cards[i],gen)}catch{}
-      if(gen!==routeGeneration)break;
-    }
-  };
+  window.tcNativeLoadRoute=(plan,card)=>drawNativeDay(plan,card,routeGeneration).catch(()=>false);
   window.tcNativePage=page=>{
     if(page==='atlas'&&atlasVisible())showAtlas();
-    if(page==='days')window.tcNativeDayRefresh(dayRoutePlans);
+    if(page==='days')observeDayRoutes();
   };
   window.tcNativePage(!get('hotel').hidden?'hotel':get('atlas').hidden?'days':'atlas');
 })();
