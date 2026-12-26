@@ -112,6 +112,8 @@ dialog{padding:0;border:0;border-radius:20px;color:inherit;width:min(850px,95vw)
  #atlas .panel.mc{height:245px;max-height:36vh;min-height:210px;margin-bottom:12px;touch-action:pan-y}
  #atlasCanvas:not(.map-engaged) #map,#atlasCanvas:not(.map-engaged) #nativeAtlas{pointer-events:none!important;touch-action:pan-y}
  #atlasCanvas:not(.map-engaged) .mapkey{pointer-events:none}
+ #atlasCanvas:not(.map-engaged)::after{content:"";position:absolute;inset:0;z-index:605;touch-action:pan-y;pointer-events:auto;background:transparent}
+ #atlasCanvas:not(.map-engaged) .map-scroll-hint{z-index:610}
  .map-scroll-hint{position:absolute;display:flex;align-items:center;justify-content:center;top:10px;left:10px;z-index:610;background:#fffffff2;color:#254f40;border-radius:7px;font-size:12px;line-height:1.5;padding:6px 9px;pointer-events:none}
  .map-engaged .map-scroll-hint{display:none!important}
  #atlasCanvas.map-engaged{height:350px;max-height:57vh}
@@ -143,6 +145,7 @@ dialog{padding:0;border:0;border-radius:20px;color:inherit;width:min(850px,95vw)
  .day-map-box{padding:10px}
  #dailyRoutes.map-passive .native-route-map,#dailyRoutes.map-passive iframe{pointer-events:none!important;touch-action:pan-y}
  #dailyRoutes.map-passive .native-route-stage{touch-action:pan-y}
+ #dailyRoutes.map-passive .native-route-stage::after{content:"";position:absolute;inset:0;z-index:5;touch-action:pan-y;pointer-events:auto;background:transparent}
  #days .route-frame{height:252px}
  #days .route-head h3{font-size:17px}
  #days .route-sequence{font-size:14px}
