@@ -50,6 +50,16 @@ dialog{padding:0;border:0;border-radius:20px;color:inherit;width:min(850px,95vw)
 /* Focus on the overview, a single filter row, and the actual itinerary route. */
 #layers{margin-bottom:12px;gap:8px}#layers input{margin-left:auto;min-width:155px;flex:1;max-width:280px}#layers select{min-width:90px}#filters[hidden]{display:none!important}.atlas-entry .gaode-mini{min-height:30px}.atlas-entry{padding-bottom:6px}.day-map-box{padding:14px;display:block;background:#f6f8f5}.daily-routes{display:grid;gap:16px}.daily-route{min-width:0;border:1px solid #d1dfd3;background:#fff;border-radius:14px;overflow:hidden}.route-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px 5px}.route-head h3{font-size:18px;margin:0}.route-head a{font-size:13px;font-weight:650;color:#165344;text-decoration:none;white-space:nowrap}.route-sequence{padding:6px 13px 11px;line-height:1.7;font-size:13px;color:#33594c}.route-sequence a{color:#165344;text-decoration:none;border-bottom:1px dotted #91b7a4}.route-sequence span{color:#a06a36}.route-frame{display:block;width:100%;height:clamp(350px,52vh,500px);border:0;background:#e0e9e3}.route-caption{font-size:12px;color:#556960;padding:8px 13px;line-height:1.55;margin:0}.daily-offline{margin-top:10px;border:0;font-size:13px;color:#446a57;padding:5px 0}.daily-offline summary{cursor:pointer;font-weight:550}.daily-offline #rmap{height:350px;border-radius:12px;margin-top:8px}.daily-route + .daily-route .route-frame{height:390px}.daily-offline .sub{padding-top:6px}
 @media(max-width:740px){#layers{gap:6px;align-items:center}#layers input{max-width:none;min-width:130px;flex:1;margin-left:0}#layers select{min-width:76px;font-size:13px;max-width:135px}.day-map-box{padding:10px}.route-frame{height:360px}.daily-route + .daily-route .route-frame{height:340px}.daily-offline #rmap{height:320px}.route-head h3{font-size:17px}}
+
+/* Full place and route overlays on an authorized Gaode JS map. */
+.native-atlas{position:absolute;inset:0;border-radius:17px;overflow:hidden;z-index:500;opacity:0;pointer-events:none;background:#f4f5ee}
+.native-atlas.ready{opacity:1;pointer-events:auto}.native-atlas[hidden],.native-route-map[hidden]{display:none!important}
+.mc.has-native .mapcontrol,.mc.has-native .mapkey{z-index:600}
+.native-route-stage{position:relative}.native-route-map{position:absolute;inset:0;background:#f4f5ee;opacity:0;pointer-events:none;z-index:2}
+.native-route-map.ready{opacity:1;pointer-events:auto}.native-pin{width:34px;height:34px;display:flex;justify-content:center;align-items:center;border:2px solid #fff;box-shadow:0 2px 5px #1d3b2860;border-radius:50%;background:#176052;color:white;font-weight:750;font-size:13px;box-sizing:border-box;cursor:pointer;pointer-events:auto;font-variant-numeric:tabular-nums}
+.native-pin.mid{background:#a8692c}.native-pin.low{background:#60756e}.native-pin.eat{background:#b65335}.native-pin.eat svg{width:20px;height:20px}.native-pin.cluster{width:49px;height:34px;border-radius:16px;background:#18433a;font-size:13px}.native-pin.approx{outline:1px dashed #8c6d4c;outline-offset:2px}.native-pin.route{width:29px;height:29px;background:#175d4a}.native-pin.route.eat{background:#b65335}
+.native-route-label{background:#fff;color:#193e31;border-radius:6px;padding:4px 7px;border:1px solid #ccd9cd;font-size:11px;font-weight:bold;white-space:nowrap;box-shadow:0 1px 4px #142d202d;max-width:144px;overflow:hidden;text-overflow:ellipsis}
+.native-route-metric{display:inline-block;margin-right:5px;color:#145342;font-size:13px;font-weight:750}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 42 36" fill="none" stroke="#175146" stroke-width="2.2"><circle cx="28" cy="8" r="5" fill="#d88446" stroke="none"/><path d="M1 23L15 6L30 23M20 23L31 13L41 23M3 28Q11 25 21 28T39 28M10 33H32"/></svg>滇西慢游</div><nav><a href="#logistics">出行安排</a><a href="#atlas">全景地图</a><a href="#days">每日行程</a></nav></header><main><section id="logistics" class="section" hidden><div class="banner"><img src="visits--heshun1.webp" style="object-position:50% 42%" alt="和顺屋檐与冬日花木"><h1>出行安排</h1></div><div class="bar"><h2>住在和顺，四日包车</h2><button class="btn" id="logExport">生成司机行程单</button></div>
 <div class="hotel"><div><small>和顺古镇　/　水碓村 · 住宿介绍</small><h3>縂理大院 · Purity Villa</h3><p>水碓村上一社 24 号刘家大院，近野鸭湖。老宅始建于 1933 年，沿院落向里走，能看到天井、走马串阁楼和后花园。午后可以回院子喝茶歇脚，等古镇人少些再出门。</p><div class="actions"><a href="https://uri.amap.com/search?keyword=和顺縂理大院&city=530581&view=map&callnative=1" target="_blank" rel="noopener">高德找酒店</a><a href="https://www.sohu.com/a/476937668_100015055" target="_blank" rel="noopener">老宅介绍</a><a href="tel:08755158001">前台 0875-5158001</a></div></div>
@@ -59,7 +69,7 @@ dialog{padding:0;border:0;border-radius:20px;color:inherit;width:min(850px,95vw)
 <section id="atlas" hidden><div class="banner"><!-- 北海湿地 · https://www.amap.com/ranking/baoshan/scenic/530581 --><img src="visits--beihai-banner.jpg" style="object-position:50% 47%" alt="腾冲北海湿地，阳光穿过云层洒向远山与湖面"><h1>全景地图</h1></div><div class="source"><span id="tally"></span><button onclick="document.querySelector('#method').scrollIntoView()">怎么看分</button></div><div class="bar"><h2><small id="count"></small></h2><span class="sub">点击地图点位查看攻略；餐厅及景点可直接打开高德查地址。</span></div>
 <div class="toolbar" id="layers"></div><div class="toolbar" id="filters"></div>
 <button class="chip" id="map30" data-jumpplan="1" hidden></button>
-<div class="explore"><div class="panel mc"><div id="map"></div><div class="mapcontrol"><button id="fit">看全图</button></div><div class="mapkey"><b style="color:#0f5449">● 80 分起</b><b style="color:#99571b">● 65–79</b><b style="color:#586965">● 64 及以下</b></div></div><div class="panel places" id="list"></div></div>
+<div class="explore"><div class="panel mc"><div id="map"></div><div id="nativeAtlas" class="native-atlas" aria-label="高德精选地点地图" hidden></div><div class="mapcontrol"><button id="fit">看全图</button></div><div class="mapkey"><b style="color:#0f5449">● 80 分起</b><b style="color:#99571b">● 65–79</b><b style="color:#586965">● 64 及以下</b></div></div><div class="panel places" id="list"></div></div>
 <p class="sub" style="margin-top:10px" id="mapmsg">全景显示全部精选点位及评分，底图已内置。部分地点为片区参考；点「高德地址」查准确位置、入口和导航。</p>
 <section id="method" class="section"><h2>景点评分依据</h2>
 <details><summary>按这次七人冬游的需要比较</summary><p>体验与独特性占 30%，长辈能否一起玩占 25%，当季能看到的景色占 20%，人文与地方特色占 15%，从和顺往返的便利度占 10%。各项十分制，加权后换算成百分制并四舍五入。分数是编辑判断，非平台星级。</p><p>走平路没问题，连续爬坡比较吃力。带长辈实走、写明下车点和折返方式的笔记更有用。航拍、长焦、旺季照片即使漂亮，也不直接推高冬天在地面能看到的景色分。</p></details>
@@ -244,7 +254,7 @@ function pins(){
 }
 map.on('zoomend',pins);
 function fit(){if(shown.length)map.fitBounds(shown.map(here),{padding:[42,56],maxZoom:14,animate:false});pins()}
-$('fit').onclick=fit;
+$('fit').onclick=()=>{fit();window.tcNativeAtlasRefresh?.()};
 function row(p){return p.eat?'<button class="row eatrow" data-food="'+p.id+'">'+dinnerLabel(p)+'</button>':'<button class="row" data-id="'+p.id+'"><img loading="lazy" alt="'+esc(p.name)+'笔记预览" src="'+p.cover+'"><div><small>'+p.region+' · '+fresh(p)+' 篇新读 · '+p.drive+'</small><strong>'+(fav.has(p.id)?'★ ':'')+p.name+'</strong><p>'+p.lead+'</p></div><div class="score '+(p.id==='tea'?'orange':'')+'">'+p.score+'<small>'+(p.id==='tea'?'暂评':'综合分')+'</small></div></button>'}
 let filters=['全部','腾冲','和顺','芒市','瑞丽','保山方向','少爬坡','收藏'];
 $('layers').innerHTML=['全部','景点','餐厅'].map(s=>'<button class="chip" data-kind="'+s+'">'+s+'</button>').join('')+
@@ -261,16 +271,16 @@ function refresh(){showPlan();
  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('on',b.dataset.filter===filter));document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind===kind));$('scope').value=scope;$('regionFilter').value=filter;
  let n=shown.filter(z=>z.eat).length;$('count').innerText=(shown.length-n)+' 处景点 · '+n+' 家餐厅';
  $('list').innerHTML=shown.map(p=>'<div class="atlas-entry">'+row(p)+'<a class="gaode-mini" target="_blank" rel="noopener noreferrer" href="'+esc(amapPlaceLink(p))+'">高德地址 ↗</a></div>').join('')||'<div class="empty">没有匹配结果。<button class="stop" id="clear">查看全部</button></div>';
- $('list').scrollTop=0;fit()
+ $('list').scrollTop=0;fit();window.tcNativeAtlasRefresh?.()
 }
 function resetAtlas(){filter=kind='全部';scope='all';sort='score';$('query').value=query=''}
-function locateSpot(p){if(modal.open)modal.close();resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();switchPage('atlas');map.setView(here(p),p.precision?.includes('示意')?13:15,{animate:false});pins();layers.eachLayer(m=>{if(m.options.title?.startsWith(p.name+' ·'))m.openTooltip()})}
+function locateSpot(p){if(modal.open)modal.close();resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();switchPage('atlas');map.setView(here(p),p.precision?.includes('示意')?13:15,{animate:false});pins();window.tcNativeLocate?.(p);layers.eachLayer(m=>{if(m.options.title?.startsWith(p.name+' ·'))m.openTooltip()})}
 function switchPage(page,scroll=true){
  for(let s of ['logistics','atlas','days'])$(s).hidden=s!==page;
  document.querySelectorAll('nav a').forEach(el=>{el.classList.toggle('current',el.hash==='#'+page);if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  try{history.replaceState(null,'','#'+page)}catch{}
  if(page==='atlas'){map.invalidateSize();fit()}if(page==='days'){rmap.invalidateSize();showDay()}
- if(scroll)window.scrollTo({top:0,behavior:'instant'})
+ window.tcNativePage?.(page);if(scroll)window.scrollTo({top:0,behavior:'instant'})
 }
 function dayFocus(i){active=i;showDay();let el=$('tabs').children[i];$('tabs').scrollLeft=el.offsetLeft-$('tabs').offsetLeft-15}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();switchPage(a.hash.slice(1))});
@@ -338,19 +348,21 @@ function roadURL(points,type='car'){
 function routeSequence(points){
  return points.map((p,i)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(amapPlaceLink(p))+'" title="高德查地址">'+esc(p.id==='hotel'?'和顺住宿区':p.id==='airport'?'驼峰机场 T2':shortName(p))+'</a>').join('<span aria-hidden="true"> → </span>');
 }
+let dayRoutePlans=[];
 function routeCard(title,points,driving,type='car',note=''){
  let road=driving.filter(usableRoadStop);
  // Avoid duplicated coordinates between adjacent stops: preserve the full visible sequence,
  // but do not send the same waypoint twice to the routing service.
  road=road.filter((p,i,a)=>i===0||i===a.length-1||gcj(p).some((v,j)=>Math.abs(v-gcj(a[i-1])[j])>0.0001));
  if(road.length<2)return '';
+ dayRoutePlans.push({title,points,road,type});
  let u=roadURL(road,type), omitted=driving.filter(p=>!usableRoadStop(p)).map(p=>shortName(p));
- let frame='<iframe class="route-frame" title="'+esc(title)+'" src="'+esc(u)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+ let frame='<div class="native-route-stage"><iframe class="route-frame" title="'+esc(title)+'" src="'+esc(u)+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="native-route-map" aria-label="高德行程地图" hidden></div></div>';
  return '<article class="daily-route"><div class="route-head"><h3>'+esc(title)+'</h3><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">高德打开 ↗</a></div><div class="route-sequence">'+routeSequence(points)+'</div>'+frame+'<p class="route-caption">'+esc(note+(omitted.length?' 未核准餐厅未加入驾车算路（'+[...new Set(omitted)].join('、')+'），点击上方名称查地址。':''))+'</p></article>';
 }
 function dayRefreshGaode(){
  if($('days').hidden)return;
- let points=route(),home=hotelArea(),daily='';
+ dayRoutePlans=[];let points=route(),home=hotelArea(),daily='';
  if(active===0){
   daily=routeCard('接机路线', [AIRPORT,home,...points.filter(p=>p.eat)], [AIRPORT,home], 'car','两批接机同一路线。机场及住宿区仅为接驳参考，晚餐在古镇步行或另安排。');
  }else if(active===6){
@@ -367,7 +379,7 @@ function dayRefreshGaode(){
   daily=routeCard('当天往返路线',seq,seq,'car','从和顺住宿区出发并返回；高德显示参考驾车路线，部分景点为区域点位。');
  }
  // Only replace if the current selection has changed, so resizing and returning won't reload Gaode.
- if($('dailyRoutes').dataset.render!==daily){$('dailyRoutes').innerHTML=daily;$('dailyRoutes').dataset.render=daily}
+ if($('dailyRoutes').dataset.render!==daily){window.tcNativeDestroyDay?.();$('dailyRoutes').innerHTML=daily;$('dailyRoutes').dataset.render=daily}window.tcNativeDayRefresh?.(dayRoutePlans);
 }
 $('dailyOffline').addEventListener('toggle',()=>{if($('dailyOffline').open){rmap.invalidateSize();drawRoute()}});
 // Keep exact locations consistent for the locally stored reference map as well.
@@ -380,4 +392,4 @@ switchPage(['atlas','logistics','days'].includes(location.hash.slice(1))?locatio
 window.addEventListener('resize',()=>{if(!$('atlas').hidden){map.invalidateSize();fit()}if(!$('days').hidden){rmap.invalidateSize();drawRoute()}});
 
 
-</script></body></html>
+</script><script src="amap-config.js"></script><script src="amap-native.js"></script></body></html>
