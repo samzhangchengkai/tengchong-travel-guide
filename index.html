@@ -263,7 +263,6 @@ body.atlas-open-body{overflow:hidden}
 .hotel-story h2,.hotel-address h2{font-size:24px;color:#17483c;margin:3px 0 9px}
 .hotel-story-copy p{margin:0}
 .hotel-story .hotel-feature-grid{gap:8px}
-.spa-story figure img{aspect-ratio:960/660}
 .hotel-address{padding:20px 0 10px}
 .hotel-address .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;font-size:16px;padding:10px 16px;margin-top:8px}
 .hotel-photo-credit{font-size:12px;color:#75877b;line-height:1.5;margin-top:14px}
@@ -280,14 +279,14 @@ body.atlas-open-body{overflow:hidden}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 42 36" fill="none" stroke="#175146" stroke-width="2.2"><circle cx="28" cy="8" r="5" fill="#d88446" stroke="none"/><path d="M1 23L15 6L30 23M20 23L31 13L41 23M3 28Q11 25 21 28T39 28M10 33H32"/></svg>滇西慢游</div><nav><a href="#days">每日行程</a><a href="#atlas">全景地图</a><a href="#hotel">酒店介绍</a></nav></header><main><section id="hotel" class="section" hidden>
 <div class="hotel-page">
- <header class="hotel-head"><span class="hotel-eyebrow">和顺古镇 · 六晚的家</span><h1>腾冲縂理大院</h1><p class="hotel-name-en">Purity Villa · 隐奢美学温泉民宿</p><p class="hotel-dates"><b>12 月 27 日入住</b><span>至</span><b>1 月 2 日退房</b></p><p>我们住在和顺古镇水碓村的刘家大院，离野鸭湖不远。这里是一座民国时期的传统合院，保留了木雕门窗、天井、走马串阁楼和后花园，也融入了茶室、书房与现代客房。</p></header>
+ <header class="hotel-head"><span class="hotel-eyebrow">和顺古镇 · 六晚的家</span><h1>腾冲縂理大院</h1><p class="hotel-name-en">Purity Villa · 隐奢美学民宿</p><p class="hotel-dates"><b>12 月 27 日入住</b><span>至</span><b>1 月 2 日退房</b></p><p>我们住在和顺古镇水碓村的刘家大院，离野鸭湖不远。这里是一座民国时期的传统合院，保留了木雕门窗、天井、走马串阁楼和后花园，也融入了茶室、书房与现代客房。</p></header>
  <div class="hotel-feature-grid">
   <figure><img src="hotel--roof.jpg" alt="縂理大院屋顶与院落" width="339" height="206"><figcaption>远山与古镇青瓦屋顶</figcaption></figure>
   <figure><img src="hotel--courtyard.jpg" alt="纵深庭院、木结构阁楼和座席" width="339" height="206"><figcaption>木楼围合的天井庭院</figcaption></figure>
  </div>
  <section class="hotel-story"><div class="hotel-story-copy"><h2>住进老宅，慢慢感受和顺</h2><p>白天可以在水边散步、逛古镇，累了就回院子坐一坐。这里的木楼、雕花门窗和传统院落本身就很值得细看，傍晚亮灯后别有一种安静的气氛。</p></div><figure><img src="hotel--hall.jpg" alt="灯光点亮的院落正厅" width="339" height="206" loading="lazy"><figcaption>正厅与精细的木雕</figcaption></figure></section>
  <section class="hotel-story"><div class="hotel-story-copy"><h2>喝茶、读书、好好休息</h2><p>大院有茶室、书吧、音乐空间，客房以复古木质家具为特点。早晨品尝当地早餐，晚上回住处和家人坐着聊天，不必赶着再出门。</p></div><div class="hotel-feature-grid"><figure><img src="hotel--tea.jpg" alt="酒店茶室与木质家具" width="339" height="206" loading="lazy"><figcaption>房内的喝茶空间</figcaption></figure><figure><img src="hotel--room.jpg" alt="酒店客房布置参考" width="339" height="206" loading="lazy"><figcaption>客房布置参考（实际房型以住宿安排为准）</figcaption></figure></div></section>
- <section class="hotel-story spa-story"><div class="hotel-story-copy"><h2>温泉私汤</h2><p>民宿设有温泉泡池，喜欢泡温泉的家人可以在院内放松。具体使用安排以当天接待为准，老人泡汤时注意水温、台阶和防滑。</p></div><figure><img src="hotel--spa.jpg" alt="縂理大院温泉泡池与茶座" width="960" height="660" loading="lazy"><figcaption>酒店温泉泡池实景</figcaption></figure></section>
+
  <div class="hotel-address"><h2>酒店位置</h2><p>云南省腾冲市和顺镇水碓社区上一社24号刘家大院</p><p>电话：0875-5158001</p><a class="btn" id="hotelMapLink" href="https://uri.amap.com/poidetail?poiid=B0L6YPB8CJ&amp;src=tengchong-travel-guide&amp;callnative=1" data-poi="B0L6YPB8CJ" data-poi-name="和顺总理大院客栈" data-coords="98.458695,25.008185" target="_blank" rel="noopener noreferrer">高德地图 · 腾冲縂理大院 ↗</a></div>
  <p class="hotel-photo-credit">图片：Trip.com 縂理大院酒店相册；建筑和住宿介绍参考酒店资料与腾冲文旅关于特色民宿的介绍。照片为酒店环境，房型及设施以实际为准。</p>
 </div></section>
@@ -323,9 +322,9 @@ let street=true,filter='全部',sort='score',query='',shown=[];
 [map,rmap].forEach((m,i)=>streets[i].addTo(m));
 function towns(m,l){if(street)return;for(let [name,y,x] of [['腾冲',25.05,98.46],['芒市',24.45,98.58],['瑞丽',24.005,97.86],['保山',25.12,99.15],['龙陵',24.58,98.69],['界头',25.43,98.65],['潞江坝',24.92,98.83]])L.marker([y,x],{interactive:false,keyboard:false,zIndexOffset:-1500,icon:L.divIcon({className:'town',html:name,iconSize:[70,22],iconAnchor:[30,45]})}).addTo(l)}
 function makeIcon(html,cls='pin',w=34){return L.divIcon({className:cls,html:String(html),iconSize:[w,cls==='cluster'?36:34]})}
-const link=(url,t)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>',xhs=t=>'https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent(t);
+const link=(url,t)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
 function photo(k){let v=S[k];return v[8]?'<button data-photo="'+k+'" aria-label="放大图片"><img src="'+v[8]+'" alt="'+esc(v[6])+'"></button>':''}
-function note(k){let [title,author,date,url,rating,body,im,cm]=S[k];return '<article class="note">'+photo(k)+'<div><span class="tag '+(rating==='低'?'weak':'')+'">参考价值 · '+rating+'</span><small>'+esc(author)+' · '+esc(date)+(k.startsWith('old')?' · 前稿补充':'')+'</small><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p><b>看图　</b>'+esc(im)+'</p>'+(cm?'<p><b>评论区　</b>'+esc(cm)+'</p>':'')+'<p>'+link(url,'小红书原文')+link(xhs(title+' '+author),'按标题找笔记')+'</p></div></article>'}
+function note(k){let [title,author,date,url,rating,body,im,cm]=S[k];return '<article class="note">'+photo(k)+'<div><span class="tag '+(rating==='低'?'weak':'')+'">参考价值 · '+rating+'</span><small>'+esc(author)+' · '+esc(date)+(k.startsWith('old')?' · 前稿补充':'')+'</small><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><p><b>看图　</b>'+esc(im)+'</p>'+(cm?'<p><b>评论区　</b>'+esc(cm)+'</p>':'')+'<p>'+link(url,'小红书原文')+'</p></div></article>'}
 let modal=$('modal'),light=$('light');
 function openModal(html){$('modalbody').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;document.body.classList.add('bodylock')}
 modal.onclose=()=>document.body.classList.remove('bodylock');
@@ -337,7 +336,7 @@ const placeStory=p=>familyPlace[p.id]?.[1]||placeIntro(p);
 function showPlace(id){
  let p=by(id),cover=p.refs.find(k=>S[k][8]===p.cover),pic=cover?photo(cover):'<img src="'+esc(p.cover)+'" alt="'+esc(p.name)+'">';
  let special={ginkgo:'图片为盛景回顾，非本周叶况',mori:'瑞丽多站拼图，非完整步道',ruili:'瑞丽一日游多站拼图',qinghua:'观鸟特写，非湖景全貌',blackfish:'猴群提醒，非全程路况',tea:'体验视当天开放',forest:'林家铺方向'}[id]||'景点照片';
- openModal('<div class="intro"><div>'+pic+'<br><small>'+special+' · '+esc(cover?S[cover][1]:'资料图')+'</small></div><div><small>'+esc(p.region)+'　/　'+esc(p.category)+'</small><h2>'+esc(p.name)+'</h2><p style="margin-top:12px"><b>'+esc(placeIntro(p))+'</b></p></div></div><h3>这里有什么好看、好玩的？</h3><p>'+esc(placeStory(p))+'</p><div class="travel-details"><p><b>大约停留：</b>'+esc(p.duration)+'</p><p><b>步行情况：</b>'+esc(p.walking)+'</p><p><b>从和顺单程：</b>'+esc(p.drive)+'</p></div><div class="actions"><button class="btn" data-like="'+id+'">'+(fav.has(id)?'取消收藏':'收藏景点')+'</button><button class="chip" data-locate="'+id+'">全景定位</button>'+link(amapPlaceLink(p),'高德地址 / 导航')+'</div><details class="source-appendix"><summary>原始照片、游记与评分（'+p.score+'分）</summary><p class="sub">以下是整理行程时参考的资料，照片与实际季节可能不同。</p>'+p.refs.map(note).join('')+'</details>')
+ openModal('<div class="intro"><div>'+pic+'<br><small>'+special+' · '+esc(cover?S[cover][1]:'资料图')+'</small></div><div><small>'+esc(p.region)+'　/　'+esc(p.category)+'</small><h2>'+esc(p.name)+'</h2><p style="margin-top:12px"><b>'+esc(placeIntro(p))+'</b></p></div></div><h3>这里有什么好看、好玩的？</h3><p>'+esc(placeStory(p))+'</p><div class="travel-details"><p><b>大约停留：</b>'+esc(p.duration)+'</p><p><b>步行情况：</b>'+esc(p.walking)+'</p><p><b>从和顺单程：</b>'+esc(p.drive)+'</p></div><div class="actions"><button class="btn" data-like="'+id+'">'+(fav.has(id)?'取消收藏':'收藏景点')+'</button><button class="chip" data-locate="'+id+'">全景定位</button>'+link(amapPlaceLink(p),'高德地址 / 导航')+'</div><details class="source-appendix" open><summary>原始照片、游记与评分（'+p.score+'分）</summary><p class="sub">以下是整理行程时参考的资料，照片与实际季节可能不同。</p>'+p.refs.map(note).join('')+'</details>')
 }
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;
  if(d.id)showPlace(d.id);
@@ -398,8 +397,8 @@ const dinnerLabel=r=>'<span class="previewpair">'+r.pics.slice(0,2).map((o,i)=>'
 const shortName=p=>p.id==='paper'?'界头造纸博物馆':p.id==='forest'?'高黎贡山 · 林家铺':p.name.split(/（| · | \/ /)[0];
 function foodIntro(r){return '这一餐可以尝尝'+r.food+'，和家人一起慢慢吃。'}
 function openFood(id){
- let r=foodBy(id),q=(r.region==='和顺'?'腾冲 和顺':r.region)+' '+r.name;
- openModal('<small>'+esc(r.area)+'</small><h2>'+esc(r.name)+'</h2><p>'+esc(foodIntro(r))+'</p>'+pair(r,true)+'<div class="travel-details"><p><b>特色菜：</b>'+esc(r.food)+'</p><p><b>参考人均：</b>'+cost(r)+'</p><p><b>位置：</b>'+esc(r.address)+'</p><p>口味可按家人喜好调整，实际菜品及价格以店内为准。</p></div><div class="actions"><button class="btn" data-where="'+id+'">全景定位</button>'+link(amapPlaceLink(r),'高德地址 / 导航')+(r.phone?'<a href="tel:'+r.phone+'">电话 '+r.phone+'</a>':'')+'</div><details class="source-appendix"><summary>原始食记与门店资料</summary><p>'+esc(r.detail)+'</p><p>'+esc(r.why)+'</p><div class="actions">'+(r.url?link(r.url,'大众点评'):'')+link(xhs(q),'小红书搜店')+(r.more.length?link(r.more[0],'位置或门店资料'):'')+'</div>'+r.xposts.map(([a,t,u])=>'<p class="citation">'+link(u,'小红书 · '+esc(a)+'　'+esc(t))+'</p>').join('')+'</details>')
+ let r=foodBy(id);
+ openModal('<small>'+esc(r.area)+'</small><h2>'+esc(r.name)+'</h2><p>'+esc(foodIntro(r))+'</p>'+pair(r,true)+'<div class="travel-details"><p><b>特色菜：</b>'+esc(r.food)+'</p><p><b>参考人均：</b>'+cost(r)+'</p><p><b>位置：</b>'+esc(r.address)+'</p><p>口味可按家人喜好调整，实际菜品及价格以店内为准。</p></div><div class="actions"><button class="btn" data-where="'+id+'">全景定位</button>'+link(amapPlaceLink(r),'高德地址 / 导航')+(r.phone?'<a href="tel:'+r.phone+'">电话 '+r.phone+'</a>':'')+'</div><details class="source-appendix" open><summary>原始食记与门店资料</summary><p>'+esc(r.detail)+'</p><p>'+esc(r.why)+'</p><div class="actions">'+(r.url?link(r.url,'大众点评'):'')+(r.more.length?link(r.more[0],'位置或门店资料'):'')+'</div>'+r.xposts.map(([a,t,u])=>'<p class="citation">'+link(u,'小红书 · '+esc(a)+'　'+esc(t))+'</p>').join('')+'</details>')
 }
 const photoLabel=(o,i)=>o.type|| (i?(o.exact?'本店菜品':'菜系参考'):(o.exact?'现场环境':'周边环境'));
 function pair(r,large=false){
@@ -718,8 +717,6 @@ function appSchemeFor(url,platform){
  if(u.hostname==='www.xiaohongshu.com'||u.hostname==='xiaohongshu.com'){
    let id=u.pathname.match(/\/(?:explore|discovery\/item)\/([a-f0-9]{24})(?:\/|$)/i)?.[1];
    if(id)return 'xhsdiscover://item/'+id;
-   let keyword=u.searchParams.get('keyword');
-   if(u.pathname.includes('search')&&keyword)return href('xhsdiscover://search/result',{keyword,target_search:'notes'});
  }
  if(u.hostname==='uri.amap.com'||u.hostname==='www.amap.com'||u.hostname==='amap.com'||u.hostname==='ditu.amap.com'){
    let poi=u.searchParams.get('poiid')||u.pathname.match(/\/place\/([A-Z0-9]+)/i)?.[1];
