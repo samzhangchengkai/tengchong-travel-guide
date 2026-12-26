@@ -15,6 +15,7 @@
     security={securityJsCode:cfg.securityJsCode};
   }
   const get=id=>document.getElementById(id);
+  const atlasVisible=()=>typeof isAtlasMapVisible==='function'&&isAtlasMapVisible();
   let sdkPromise,AM,atlas,atlasMarkers=[],atlasReady=false,atlasInit,routeMaps=new Map(),routeGeneration=0;
   const paths=new Map();
   window._AMapSecurityConfig=security;
@@ -75,7 +76,7 @@
     if(m.getZoom()>15)m.setZoom(15,true);
   }
   function atlasPins(){
-    if(!atlasReady||get('atlas').hidden)return;
+    if(!atlasReady||!atlasVisible())return;
     if(atlasMarkers.length)atlas.remove(atlasMarkers);
     atlasMarkers=[];
     const groups=[];
@@ -85,36 +86,40 @@
       if(g)g.ps.push(p);else groups.push({x,y,ps:[p]});
     }
     for(const g of groups){
-      const p=g.ps[0],n=g.ps.length;
-      if(n===1){atlasMarkers.push(marker(p,createPin(p),()=>detail(p)));continue;}
-      const e=document.createElement('div');e.className='native-pin cluster';e.textContent=n+' 处';
+      const p=g.ps.find(z=>z.id===atlasSelected?.id)||g.ps[0],n=g.ps.length,selected=g.ps.some(z=>z.id===atlasSelected?.id);
+      if(n===1){const el=createPin(p);if(selected)el.classList.add('is-selected');const mk=marker(p,el,()=>selectAtlasPlace(p,true),selected?shortName(p):undefined);if(selected)mk.setzIndex?.(400);atlasMarkers.push(mk);continue;}
+      const e=document.createElement('div');e.className='native-pin cluster'+(selected?' is-selected':'');e.textContent=n+' 处';
       atlasMarkers.push(marker(p,e,()=>{
         let zoom=atlas.getZoom(),q=loc(p),spread=g.ps.some(v=>Math.hypot(loc(v)[0]-q[0],loc(v)[1]-q[1])>.0006);
+        selectAtlasPlace(p,true,g.ps,false);
         if(spread&&zoom<15){atlas.setZoomAndCenter(Math.min(15,zoom+2),q);return;}
-        openModal('<h2>附近的 '+n+' 处选择</h2><p class="sub">点开景点或餐厅查看攻略和实际地址。</p>'+g.ps.map(v=>row(v)+'<div class="actions">'+link(amapPlaceLink(v),'高德地址 ↗')+'</div>').join(''));
+        atlasPins();
       }));
     }
     if(atlasMarkers.length)atlas.add(atlasMarkers);
   }
   async function showAtlas(){
-    if(get('atlas').hidden)return;
-    if(atlasReady){fitPoints(atlas,shown);atlasPins();return;}
+    if(!atlasVisible())return;
+    if(atlasReady){try{atlas.resize?.()}catch{};fitPoints(atlas,shown);atlasPins();return;}
     if(atlasInit)return atlasInit;
     atlasInit=(async()=>{
-      await loadSdk();if(get('atlas').hidden)return;
+      await loadSdk();if(!atlasVisible())return;
       const el=get('nativeAtlas');el.hidden=false;
       atlas=new AM.Map(el,{center:[98.55,24.88],zoom:9,viewMode:'2D',resizeEnable:true,scrollWheel:false,showIndoorMap:false});
       await waitMap(atlas);
-      if(get('atlas').hidden){atlas.destroy();atlas=null;el.hidden=true;return;}
+      if(!atlasVisible()){atlas.destroy();atlas=null;el.hidden=true;return;}
       addControls(atlas);atlasReady=true;el.classList.add('ready');el.parentNode.classList.add('has-native');
       atlas.on('zoomend',atlasPins);atlas.on('moveend',atlasPins);
       fitPoints(atlas,shown);atlasPins();
-      get('mapmsg').textContent='高德底图 · 全部精选点位。虚线边框为片区参考。点击标记查看攻略和高德地址。地图由高德提供，不主动获取设备位置。';
+      get('mapmsg').textContent='高德底图 · 虚线为片区参考';
     })().catch(()=>{if(atlas)try{atlas.destroy()}catch{};atlas=null;atlasReady=false;get('nativeAtlas').hidden=true;}).finally(()=>{atlasInit=null;});
     return atlasInit;
   }
-  window.tcNativeAtlasRefresh=()=>{if(!get('atlas').hidden)showAtlas()};
-  window.tcNativeLocate=p=>{if(atlasReady&&valid(p))atlas.setZoomAndCenter(15,loc(p),true)};
+  window.tcNativeAtlasRefresh=()=>{if(atlasVisible())showAtlas()};
+  window.tcNativeHideAtlas=()=>{if(atlasReady&&atlas){try{atlas.destroy()}catch{};atlas=null;atlasMarkers=[];atlasReady=false;let el=get('nativeAtlas');el.classList.remove('ready');el.hidden=true;el.parentNode.classList.remove('has-native');}};
+  window.tcNativeAtlasHighlight=()=>atlasPins();
+  window.tcNativeSelect=(p,zoom=false)=>{if(atlasReady&&atlasVisible()&&valid(p)){if(zoom)atlas.setZoomAndCenter(Math.max(13,atlas.getZoom()),loc(p),true);else atlas.setCenter(loc(p),true);atlasPins()}};
+  window.tcNativeLocate=p=>{if(atlasReady&&atlasVisible()&&valid(p))atlas.setZoomAndCenter(15,loc(p),true)};
   function destroyDay(){
     routeGeneration++;
     for(const v of routeMaps.values())try{v.destroy()}catch{}
@@ -188,7 +193,7 @@
     }
   };
   window.tcNativePage=page=>{
-    if(page==='atlas')showAtlas();
+    if(page==='atlas'&&atlasVisible())showAtlas();
     if(page==='days')window.tcNativeDayRefresh(dayRoutePlans);
   };
   window.tcNativePage(get('atlas').hidden?'days':'atlas');

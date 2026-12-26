@@ -158,17 +158,98 @@ dialog{padding:0;border:0;border-radius:20px;color:inherit;width:min(850px,95vw)
  #modal .duo.large{gap:8px}
 }
 </style>
+
+<style>
+/* Separate list and fullscreen map, with one shared filter state. */
+#atlas .atlas-map-head,#atlas .atlas-map-mode-content{display:none}
+.atlas-list-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:5px 0 12px}
+.atlas-list-head h2{font-size:25px;margin:0;color:#193f34}
+.atlas-list-head p{margin:4px 0 0;color:#62736a;font-size:15px}
+.atlas-open{display:flex!important;align-items:center;gap:8px;padding:12px 18px!important;min-height:46px;font-size:16px}
+.atlas-open svg{width:22px;height:22px}
+#atlas .atlas-list-mode #list{height:auto!important;max-height:none!important;overflow:visible!important;padding:0}
+#atlas .atlas-list-mode #list .atlas-entry{max-width:none}
+#atlas .atlas-list-mode #list .row{grid-template-columns:120px minmax(0,1fr) 70px;gap:16px}
+#atlas .atlas-list-mode #list .row img{width:120px;height:108px}
+#atlas .atlas-list-mode #list .eatrow .previewpair img{width:120px;height:62px}
+#atlas .atlas-list-mode #list .row strong{font-size:19px}
+#atlas .atlas-list-mode #list .row p{font-size:16px}
+@media(min-width:900px){#atlas .atlas-list-mode #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}}
+#atlas.atlas-map-open{position:fixed;inset:0;z-index:150;background:#f9fbf7;display:flex;flex-direction:column;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden;overscroll-behavior:none}
+#atlas.atlas-map-open[hidden]{display:none!important}
+body.atlas-open-body{overflow:hidden}
+#atlas.atlas-map-open .banner,#atlas.atlas-map-open .atlas-list-head,#atlas.atlas-map-open .atlas-list-mode,#atlas.atlas-map-open #method,#atlas.atlas-map-open #map30{display:none!important}
+#atlas.atlas-map-open .atlas-map-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;gap:12px;background:#fff;border-bottom:1px solid #dce6df;flex-shrink:0;min-height:53px}
+.atlas-map-head b{display:block;font-size:20px;color:#173e32;text-align:center}
+.atlas-map-head small{display:block;font-size:12px;color:#638073;text-align:center}
+.atlas-map-head .chip{font-size:15px;padding:9px 13px;min-height:42px}
+#atlas.atlas-map-open #layers{margin:0;padding:8px 12px;background:#fff;gap:6px;display:flex;justify-content:center;flex-wrap:wrap;flex-shrink:0;border-bottom:1px solid #dce6df}
+#atlas.atlas-map-open #layers .chip{min-height:36px;padding:6px 12px}
+#atlas.atlas-map-open #layers select{min-height:36px;max-width:140px;font-size:14px}
+#atlas.atlas-map-open #layers input{min-height:36px;max-width:300px;font-size:14px;margin:0}
+#atlas.atlas-map-open .atlas-map-mode-content{display:flex;flex-direction:column;position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+#atlas.atlas-map-open #atlasCanvas{position:relative;flex:1 1 0%;height:auto!important;min-height:130px;max-height:none!important;width:100%;margin:0;padding:0;border:0;border-radius:0;touch-action:none;overflow:hidden;background:#e8eee7}
+#atlas.atlas-map-open #map{position:absolute;inset:0;height:100%;width:100%;touch-action:none}
+#atlas.atlas-map-open #nativeAtlas{border-radius:0;inset:0;touch-action:none}
+#atlas.atlas-map-open #atlasCanvas::after{display:none!important}
+.atlas-map-status{position:absolute;left:10px;bottom:23px;font-size:11px;line-height:1.35;z-index:610;max-width:calc(100% - 85px);background:#fffffff1;color:#345346;padding:4px 7px;border-radius:5px;pointer-events:none}
+.map-list-float{position:absolute;right:12px;bottom:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:55px;height:64px;background:white;border:1px solid #dfe6df;border-radius:13px;box-shadow:0 2px 9px #183c3540;z-index:700;color:#244b3e;font-size:13px;font-weight:700}
+.map-list-float svg{width:22px;height:22px}
+#atlas.atlas-map-open .map-preview{flex:0 0 auto;position:relative;z-index:701;padding:4px 0 8px;background:#f6f9f5;border-top:1px solid #dce6de;box-shadow:0 -2px 9px #1233211a}
+.preview-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:#577064;padding:3px 14px;gap:9px}
+.map-cards{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;padding:3px 12px 5px;box-sizing:border-box}
+.map-cards::-webkit-scrollbar{display:none}
+.map-card{flex:0 0 min(400px,87%);min-width:0;scroll-snap-align:center;scroll-snap-stop:always;background:white;border:1px solid #d5e1d7;border-radius:13px;padding:9px;box-shadow:0 1px 4px #223d2819}
+.map-card.is-selected{border:2px solid #32785e;padding:8px}
+.map-card-main{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:start}
+.map-card-img{width:88px;height:82px;object-fit:cover;border-radius:8px;background:#e4ede5}
+.map-card-imgpair{display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:88px;height:82px}
+.map-card-imgpair img{width:100%;height:82px;object-fit:cover;border-radius:6px}
+.map-card h3{font-size:17px;line-height:1.3;margin:0 0 4px;color:#193f34;white-space:normal}
+.map-card .mini-meta{font-size:13px;color:#5d7064;margin:0 0 3px}
+.map-card .mini-desc{font-size:13px;line-height:1.38;margin:0;color:#405d4c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.map-card-actions{display:flex;align-items:center;gap:7px;justify-content:space-between;margin-top:8px}
+.map-card-actions .chip,.map-card-actions a{font-size:14px;min-height:39px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #cdded0;border-radius:8px;background:#f5f9f3;color:#174a3c;font-weight:700}
+.map-card-actions a{background:#175d4a;color:white;border-color:#175d4a;flex:1}
+.preview-nav{display:flex;justify-content:center;gap:12px}
+.preview-nav .chip{font-size:13px;min-height:32px;padding:5px 18px}
+.native-pin.is-selected,.pin.is-selected{outline:3px solid #fff!important;box-shadow:0 0 0 5px #0e766c99!important;transform:scale(1.13);z-index:500}
+.hotel-stay{background:#f2f7ef;border-radius:11px;padding:12px 15px;color:#185146;font-weight:700;font-size:17px;line-height:1.6}
+.hotel-intro h2{font-size:28px;line-height:1.25;margin:6px 0 10px}
+.hotel-intro p{font-size:17px;line-height:1.75}
+.hotel-info{border:1px solid #d8e3d8;border-radius:13px;padding:16px;background:#f9fbf7}
+.app-fallback{position:fixed;z-index:9999;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);padding:13px 15px;background:#fff;border:1px solid #c5d8c9;box-shadow:0 3px 15px #183c3540;border-radius:13px;display:flex;align-items:center;gap:9px;font-size:15px;color:#193f34}
+.app-fallback[hidden]{display:none!important}
+.app-fallback a{color:#175d4a;text-decoration:underline;font-weight:700}.app-fallback button{margin-left:auto;padding:7px 10px}
+@media(max-width:740px){
+ #atlas .atlas-list-head h2{font-size:22px}
+ #atlas .atlas-list-mode #list .row{grid-template-columns:82px minmax(0,1fr) 44px;gap:9px}
+ #atlas .atlas-list-mode #list .row img{width:82px;height:89px}
+ #atlas .atlas-list-mode #list .eatrow .previewpair img{width:82px;height:46px}
+ #atlas .atlas-list-mode #list .row strong{font-size:17px}
+ #atlas .atlas-list-mode #list .row p{font-size:15px;line-height:1.5}
+ #atlas.atlas-map-open #layers{justify-content:flex-start;padding:7px 9px;gap:5px}
+ #atlas.atlas-map-open #layers .chip{font-size:13px;min-height:33px;padding:5px 10px}
+ #atlas.atlas-map-open #layers select{font-size:13px;min-width:68px;max-width:120px;padding:6px 8px}
+ #atlas.atlas-map-open #layers input{width:auto;flex:1;min-width:120px;max-width:none;min-height:34px}
+ #atlas.atlas-map-open .atlas-map-head{min-height:48px;padding:5px 9px}
+ .atlas-map-head .chip{padding:7px 10px;min-height:38px}
+ .map-card{flex-basis:88%}
+ .hotel-intro h2{font-size:25px}
+}
+@media(max-height:570px){.map-preview .preview-nav{display:none}.map-card-main{grid-template-columns:70px minmax(0,1fr)}.map-card-img,.map-card-imgpair,.map-card-imgpair img{width:70px;height:64px}.map-card-actions{margin-top:4px}}
+</style>
 </head><body><div class="wrap">
-<header class="top"><div class="brand"><svg viewBox="0 0 42 36" fill="none" stroke="#175146" stroke-width="2.2"><circle cx="28" cy="8" r="5" fill="#d88446" stroke="none"/><path d="M1 23L15 6L30 23M20 23L31 13L41 23M3 28Q11 25 21 28T39 28M10 33H32"/></svg>滇西慢游</div><nav><a href="#logistics">出行安排</a><a href="#atlas">全景地图</a><a href="#days">每日行程</a></nav></header><main><section id="logistics" class="section" hidden><div class="banner"><img src="visits--heshun1.webp" style="object-position:50% 42%" alt="和顺屋檐与冬日花木"><h1>出行安排</h1></div><div class="bar"><h2>住在和顺，四日包车</h2><button class="btn" id="logExport">生成司机行程单</button></div>
-<div class="hotel"><div><small>和顺古镇　/　水碓村 · 住宿介绍</small><h3>縂理大院 · Purity Villa</h3><p>水碓村上一社 24 号刘家大院，近野鸭湖。老宅始建于 1933 年，沿院落向里走，能看到天井、走马串阁楼和后花园。午后可以回院子喝茶歇脚，等古镇人少些再出门。</p><div class="actions"><a href="https://uri.amap.com/search?keyword=和顺縂理大院&city=530581&view=map&callnative=1" target="_blank" rel="noopener">高德找酒店</a><a href="https://www.sohu.com/a/476937668_100015055" target="_blank" rel="noopener">老宅介绍</a><a href="tel:08755158001">前台 0875-5158001</a></div></div>
-<div class="tip"><b>和管家确认三件事</b><p>① 发一个九座车能停的接驳点，约好两批行李转运。</p><p>② 确认一楼房间、到餐厅的门槛和少坡路线。</p><p>③ 游览日 09:30 出发，提前确认早餐和古镇接驳。元旦晚确认次日送机车辆与行李空间。</p></div></div>
-<div id="private"></div><div class="loggrid" id="loggrid"><article><small>12.27 周日 · 抵达</small><h3>分两次接机</h3><p>第一批 1 人从武汉经成都到达，第二批 6 人从上海到达。两批均到腾冲驼峰机场 T2，落地后分别送入和顺。</p></article><article id="charter"><small>12.29 周二 至 01.01 周五</small><h3>九座车含司机 · 每天 09:30</h3><p>12.28　和顺慢游，不占包车日<br>12.29　大地茶海、坝派、荷花<br>12.30　<span id="charter30"></span><br>12.31　新寨、比顿<br>01.01　芒市，当天返回</p><p class="sub">接送机另计。请司机确认节假日路况、跨城里程、停车费和超时计费。</p></article><article><small>01.02 周六 · 返程</small><h3>七人同车，一次送机</h3><p>按较早航班倒推，全员一起从和顺前往驼峰机场 T2。事先确认七人和行李都能装下，避免临时加车。</p></article></div>
-<p class="noteinfo sub" id="datahint">公开版不列私人电话和完整航班资料。司机单可复制编辑，不会自动发送。</p></section>
-<section id="atlas" hidden><div class="banner"><!-- 北海湿地 · https://www.amap.com/ranking/baoshan/scenic/530581 --><img src="visits--beihai-banner.jpg" style="object-position:50% 47%" alt="腾冲北海湿地，阳光穿过云层洒向远山与湖面"><h1>全景地图</h1></div><div class="bar"><h2><small id="count"></small></h2><span class="sub atlas-help">点击地点看照片和介绍，或用高德导航。</span></div>
-<div class="toolbar" id="layers"></div><div class="toolbar" id="filters"></div>
+<header class="top"><div class="brand"><svg viewBox="0 0 42 36" fill="none" stroke="#175146" stroke-width="2.2"><circle cx="28" cy="8" r="5" fill="#d88446" stroke="none"/><path d="M1 23L15 6L30 23M20 23L31 13L41 23M3 28Q11 25 21 28T39 28M10 33H32"/></svg>滇西慢游</div><nav><a href="#days">每日行程</a><a href="#atlas">全景地图</a><a href="#hotel">酒店介绍</a></nav></header><main><section id="hotel" class="section" hidden><div class="banner"><img src="visits--heshun1.webp" style="object-position:50% 42%" alt="酒店所在的和顺古镇风景（非酒店实拍）"><h1>酒店介绍</h1></div>
+<div class="hotel hotel-intro"><div><small>和顺古镇 · 水碓村</small><h2>总理大院 · Purity Villa</h2><p class="hotel-stay">12 月 27 日入住 · 1 月 2 日退房<br>一家人住在和顺，六晚慢游</p><p>总理大院位于水碓村上一社 24 号刘家大院，近野鸭湖。老宅始建于 1933 年，走入院内可以看到传统天井、走马串阁楼和后花园。午后可以回院子喝茶，歇歇脚，再出门散步。</p><div class="actions"><a href="https://uri.amap.com/search?keyword=和顺縂理大院&city=530581&view=map&callnative=1" target="_blank" rel="noopener">打开高德找酒店 ↗</a><a href="tel:08755158001">拨打酒店前台</a></div></div><div class="hotel-info"><h3>住在古镇里</h3><p>老宅与水边步行街相邻。和顺的石板路和小巷有起伏，大家可以慢慢走、随时回院休息。九座车的下车处和行李接驳听从管家安排。</p><p><b>地址</b>　云南省腾冲市和顺镇水碓村上一社 24 号</p><p><b>酒店电话</b>　0875-5158001</p><div class="actions"><a href="https://www.sohu.com/a/476937668_100015055" target="_blank" rel="noopener">老宅故事及照片 ↗</a><a href="https://tw.trip.com/hotels/tengchong-hotel-detail-7856784/premier-compound-hotel/" target="_blank" rel="noopener">酒店相册与房型 ↗</a></div><small>顶部照片为和顺古镇风光。</small></div></div>
+</section>
+<section id="atlas" hidden><div class="banner"><img src="visits--beihai-banner.jpg" style="object-position:50% 47%" alt="腾冲北海湿地"><h1>全景地图</h1></div>
+<div class="atlas-list-head"><div><h2>景点与餐厅</h2><p id="count"></p></div><button class="btn atlas-open" id="openAtlasMap" aria-label="打开地图模式"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>地图</button></div>
+<div class="atlas-map-head"><button id="closeAtlasMap" class="chip" aria-label="回到景点列表">‹ 返回</button><div><b>全景地图</b><small id="mapCount"></small></div><button class="chip" id="fit">看全图</button></div>
+<div class="toolbar atlas-filterbar" id="layers"></div><div class="toolbar" id="filters" hidden></div>
 <button class="chip" id="map30" data-jumpplan="1" hidden></button>
-<div class="atlas-tools"><button class="chip" id="fit">看全图</button><button class="chip mobile-only" id="mapTouch" aria-pressed="false">操作地图</button><a class="chip mobile-only" href="#list" id="listJump">直接看景点 ↓</a></div><div class="explore"><div class="panel mc" id="atlasCanvas"><div id="map"></div><div id="nativeAtlas" class="native-atlas" aria-label="高德精选地点地图" hidden></div><div class="map-scroll-hint mobile-only">可上下滑动页面 · 点「操作地图」缩放</div><div class="mapkey"><b style="color:#0f5449">● 80 分起</b><b style="color:#99571b">● 65–79</b><b style="color:#586965">● 64 及以下</b></div></div><div class="panel places" id="list"></div></div>
-<p class="sub" id="mapmsg">部分点位仅供参考，打开高德查看准确入口和导航。</p>
+<div class="atlas-list-mode"><div class="panel places" id="list"></div></div>
+<div class="atlas-map-mode-content" id="mapView"><div class="panel mc map-engaged" id="atlasCanvas"><div id="map"></div><div id="nativeAtlas" class="native-atlas" aria-label="高德精选地点地图" hidden></div><button id="mapListToggle" class="map-list-float" aria-label="返回列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M2 6h2M2 12h2M2 18h2"/></svg><span>列表</span></button><div class="atlas-map-status" id="mapmsg">地点为参考点 · 点击标记</div></div><div class="map-preview" id="mapPreview"><div class="preview-top"><span>点击地图地点，或左右滑动卡片</span><span id="previewCount"></span></div><div class="map-cards" id="mapCards" tabindex="0" aria-label="左右滑动查看景点"></div><div class="preview-nav"><button class="chip" id="prevCard" aria-label="上一处">‹ 上一处</button><button class="chip" id="nextCard" aria-label="下一处">下一处 ›</button></div></div></div>
 <section id="method" class="section"><details><summary>评分说明</summary><p>按本次冬季家庭旅行的体验、长辈友好度、景色、人文特色与交通便利度综合评分。80 分以上优先推荐，65–79 分可考虑，低于 65 分作备选。为行程参考，不是平台星级；实际花期、路况和营业情况以现场为准。</p></details></section></section><section class="section" id="days"><div class="banner"><img src="visits--hemu7.jpg" style="object-position:50% 54%" alt="和睦村的古茶树与瓦顶"><h1>每日行程</h1></div><div class="bar"><h2>12 月 27 日至 1 月 2 日</h2><button class="btn" id="export">生成司机行程单</button></div>
 <div id="tabs" class="tabs"></div><div id="twoPlans" role="group" aria-label="12 月 30 日路线" hidden>
  <button data-plan="split"><b>方案一 · 分两组</b><span>外婆逛茶花村，徒步组去林家铺。需另约一辆车。</span></button>
@@ -179,14 +260,14 @@ dialog{padding:0;border:0;border-radius:20px;color:inherit;width:min(850px,95vw)
 <div class="bar noteinfo"><span class="sub">高德路线按参考点算路。村落、餐厅及接驳点的实际入口请提前确认；切换日期、方案及餐厅后同步更新。</span></div>
 <details id="mealOptions" class="meal-options"><summary>查看备选餐厅 / 调整餐厅</summary><div id="meals"></div></details><details><summary>餐厅照片与价格说明</summary><p>优先看沿途能落客、七人方便分菜、口味能调整的店。大众点评提供门店、分类、评价量及页面人均。小红书补充食客点过的菜、停留时间和不便之处。只核到片区的体验单独标注。未能核对全部点评正文，不用星级代替判断。</p><p>点照片可放大并查看出处。标有「周边环境」的照片只展示所在区域，「菜系参考」展示同类菜式，两者均未核实为该店实拍。点击店名看口碑与出处。人均不等于套餐报价，节日营业、余桌和接驳要先确认。餐厅选择与景点收藏只保存在当前浏览器。</p></details></section></main>
 <footer class="sub">冬季家庭版 · 2026 年 12 月 25 日整理　｜　照片与笔记归各原作者所有，点景点或餐厅查看出处。票价、开放、接驳及预约均以出行当日为准。</footer>
-</div><dialog id="modal"><button class="close" aria-label="关闭" onclick="this.parentNode.close()">×</button><div class="inner" id="modalbody"></div></dialog><dialog id="light"><button class="close" aria-label="关闭照片" onclick="this.parentNode.close()">×</button><div id="photo"></div></dialog>
+</div><div id="appFallback" class="app-fallback" hidden><span>App 未成功打开？</span><a id="appFallbackLink" data-web-only="1" target="_blank" rel="noopener noreferrer">打开网页版</a><button class="chip" id="closeAppFallback" aria-label="关闭">关闭</button></div><dialog id="modal"><button class="close" aria-label="关闭" onclick="this.parentNode.close()">×</button><div class="inner" id="modalbody"></div></dialog><dialog id="light"><button class="close" aria-label="关闭照片" onclick="this.parentNode.close()">×</button><div id="photo"></div></dialog>
 <script src="vendor--leaflet.js"></script><script src="coords.js"></script><script src="reviews.js"></script><script src="basemap-data.js"></script><script src="basemap.js"></script>
 <script>
 const FOOD=[{"name":"和顺人家","area":"和顺","address":"和顺景区入口附近","food":"腾冲土锅子、大救驾、豆粉大薄片","why":"古镇入口一带，适合两批抵达时先吃一桌。别等晚航班落地后再点菜，先问最后接单及打包。","lat":25.012416,"lng":98.458231,"coords":{"lat":25.012416,"lng":98.458231,"system":"gcj02"},"id":"home","region":"和顺","price":73,"count":3098,"shop":"和顺人家","url":"https://www.dianping.com/shop/H9uv3r3vYLn9nXs2","xposts":[["Hungry","腾冲土著推荐｜和顺人家，地道腾冲味","https://www.xiaohongshu.com/explore/69885530000000001a0225c7"],["少管我!🥕","两天一夜，爽吃腾冲","https://www.xiaohongshu.com/explore/6ac517b400000000150101e3"]],"detail":"Hungry 推荐土锅子和大救驾，另一位食客觉得口味普通。位置和进出方便更有说服力。","phone":"","more":["https://www.tchsgz.com/details/ZgfhWBald.html","https://m.tuniu.com/restaurant/1812707/"],"precision":"街区示意","pics":[{"file":"home_0.jpg","caption":"和顺人家天井与餐桌","url":"https://touch.travel.qunar.com/comment/10074291431","exact":true,"src":"dining--home_0.jpg"},{"file":"home_1.jpg","caption":"三滴水宴席","url":"https://www.thepaper.cn/newsDetail_forward_11951986","exact":true,"src":"dining--home_1.jpg"}]},{"name":"妈妈的味道（和顺古镇店）","area":"和顺","address":"贾家坝三岔路口，悠然居旁","food":"鸡汤、柠檬鱼、肉末茄子","why":"客人多的家常菜馆。可先订大桌，一锅汤配两道炒菜，柠檬鱼另放辣椒。","lat":25.006511,"lng":98.454018,"coords":{"lat":25.006511,"lng":98.454018,"system":"gcj02"},"id":"mom","region":"和顺","price":80,"count":12850,"shop":"妈妈的味道(和顺古镇店)","url":"https://www.dianping.com/shop/k24wlerEMMnip8iN","xposts":[["小橙可颂🥐","腾冲吃饭大总结","https://www.xiaohongshu.com/explore/6b2c8f68000000000e0017ad"],["肉丸小姐","和顺古镇排名前三好吃的店我都吃啦✌️","https://www.xiaohongshu.com/explore/6991d9c90000000016008b35"]],"detail":"一位带老小出行的作者喜欢柠檬鱼，另一位更喜欢鸡汤，觉得鱼偏淡。","phone":"13378753155","more":["https://www.amap.com/place/B0FFHA00TZ"],"precision":"门店参考点","pics":[{"file":"mom_0.jpg","caption":"妈妈的味道门面","url":"https://touch.travel.qunar.com/comment/10110979608","exact":true,"src":"dining--mom_0.jpg"},{"file":"mom_1.jpg","caption":"大救驾炒饵块","url":"https://touch.travel.qunar.com/comment/10110979608","exact":true,"src":"dining--mom_1.jpg"}]},{"name":"龙姐私房菜（和顺古镇店）","area":"和顺","address":"和顺景区内，大花猫客栈旁","food":"稻田鱼、菌菇炒饭、土锅子","why":"七人分一锅再加家常菜，老巷有坡，预订时先问最近下车点和门槛。","lat":25.009423,"lng":98.456754,"coords":{"lat":25.009423,"lng":98.456754,"system":"gcj02"},"id":"long","region":"和顺","price":77,"count":5453,"shop":"龙姐私房菜•百年古宅•腾冲风味•野生菌(和顺古镇店)","url":"https://www.dianping.com/shop/jqgFLAzqaPgqeOA5","xposts":[["郑太郑太","来腾冲和顺古镇必吃的一家店","https://www.xiaohongshu.com/explore/6ac63458000000000a0234d7"],["愿望就是美食家","和顺古镇｜强推龍姐私房菜","https://www.xiaohongshu.com/explore/6b0e09a9000000002400e68b"]],"detail":"郑太郑太喜欢能单点和现做稻田鱼。另一位五人点了七菜，在评论里说可以免辣。","phone":"","more":["https://touch.travel.qunar.com/poi/14196663","https://post.smzdm.com/p/azzez5p5/"],"precision":"街区示意","pics":[{"file":"long_0.jpg","caption":"木楼围合的院落与餐位","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/696/13972700.html","exact":true,"src":"dining--long_0.jpg"},{"file":"long_1.jpg","caption":"腾冲土锅子","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/696/13972700.html","exact":true,"src":"dining--long_1.jpg"}]},{"name":"花姐私房菜·古宅家宴","area":"和顺","address":"大石巷十字路村十社，弯楼子对面","food":"养生鸡汤、秘制豆豉鱼、八宝饭","why":"适合跨年晚餐，提前一天问包间和一楼席位。鸡汤配八宝饭，鱼可要求酱汁另盛。","lat":25.01,"lng":98.46,"coords":{"lat":25.01,"lng":98.46,"system":"gcj02"},"id":"hua","region":"和顺","price":180,"count":4623,"shop":"花姐私房菜·古宅家宴","url":"https://www.dianping.com/shop/H3M2RQJcp4uUCx4V","xposts":[],"detail":"点评显示人均高于同区其他几家。未把相似店名的水上人家评论并入古宅家宴。","phone":"","more":["https://place.fliggy.com/poi/31228778","https://post.smzdm.com/p/a992dop7/"],"precision":"街区示意","pics":[{"file":"hua_0.jpg","caption":"花姐私房菜的老宅入口","url":"https://touch.travel.qunar.com/comment/10156035686","exact":true,"src":"dining--hua_0.jpg"},{"file":"hua_1.jpg","caption":"陶锅汤品","url":"https://touch.travel.qunar.com/comment/10156035686","exact":true,"src":"dining--hua_1.jpg"}]},{"name":"三成号私房菜","area":"和顺","address":"李家巷28号，青轩寒舍旁","food":"炝香稻花鱼、鸡汤、清炒时蔬","why":"可以搭成一顿清淡家常菜，松茸先问供应。李家巷有坡，别在巷里久等。","lat":25.008937,"lng":98.457453,"coords":{"lat":25.008937,"lng":98.457453,"system":"gcj02"},"id":"san","region":"和顺","price":73,"count":335,"shop":"三成号私房菜","url":"https://www.dianping.com/shop/l3xC1Oy7igHKfqVM","xposts":[["明日在望","三成号私房菜真的是绝","https://www.xiaohongshu.com/explore/6ac24766000000000a01c77b"]],"detail":"明日在望的食记很短，但附有鱼和配菜实拍。门头、评价数与人均来自大众点评和顺古镇门店。","phone":"","more":[],"precision":"街区示意","pics":[{"file":"source-san.webp","caption":"三成号私房菜门头 · 大众点评","url":"https://www.dianping.com/shop/l3xC1Oy7igHKfqVM","exact":true,"src":"dining--source-san.webp"},{"file":"source-sanf.webp","caption":"三成号的鱼和家常小炒 · 明日在望","url":"https://www.xiaohongshu.com/explore/6ac24766000000000a01c77b","exact":true,"src":"dining--source-sanf.webp"}]},{"name":"迎懿餐厅","area":"和顺","address":"水碓村上2组13号，老友记旁","food":"黄焖鸡、柠檬鱼、鲜笋牛肉","why":"靠水碓村，适合提前订好菜再去。请管家确认少坡的走法，避免长辈白走。","lat":25.008412,"lng":98.457636,"coords":{"lat":25.008412,"lng":98.457636,"system":"gcj02"},"id":"ying","region":"和顺","price":85,"count":630,"shop":"迎懿餐厅","url":"https://www.dianping.com/shop/GaGGbpiaIkXyzZLY","xposts":[["超爱吃的小荔枝","腾冲很好吃之迎懿！","https://www.xiaohongshu.com/explore/69bd7a3a000000002102c8f5"],["西尤（流浪版","腾冲血泪教训！花55进古镇，没吃上想吃的","https://www.xiaohongshu.com/explore/6b0703d4000000002a02658c"],["LU鹿灿灿🦌","和顺古镇你不要太好吃","https://www.xiaohongshu.com/explore/69c160410000000022025152"]],"detail":"有食客下午仍点到黄焖鸡，也有人晚上爬坡到店时几道主菜都已售完。建议出门前确认余菜和接驳。","phone":"","more":["https://www.wingontravel.com/discovery/restaurant-20814988"],"precision":"街区示意","pics":[{"file":"source-yx1.webp","caption":"夜间到店沿途的坡道 · 西尤，未核实为餐厅正门","url":"https://www.xiaohongshu.com/explore/6b0703d4000000002a02658c","exact":false,"src":"dining--source-yx1.webp"},{"file":"source-yx2.webp","caption":"迎懿的鸡肉热菜 · 小红书食客","url":"https://www.xiaohongshu.com/explore/69f8a0ae000000001e00f9a7","exact":true,"src":"dining--source-yx2.webp"},{"file":"source-ying1.webp","caption":"店内楼梯和手写菜牌，价格以现场为准","url":"https://www.xiaohongshu.com/explore/69e8f22a0000000021038c52","exact":true,"type":"店内菜牌","src":"dining--source-ying1.webp"}]},{"name":"季老板的火塘（和顺店）","area":"和顺","address":"十字路村李家巷中段，小胖鱼摄影对面","food":"火山石烤肉","why":"晚到备选。先问最后接单和通风座位，长辈可先用晚饭。","lat":25.008937,"lng":98.457453,"coords":{"lat":25.008937,"lng":98.457453,"system":"gcj02"},"id":"ji","region":"和顺","price":60,"count":2504,"shop":"季老板的火塘·腾冲特色火山石烤肉·野生菌火锅(和顺...","url":"https://www.dianping.com/shop/k2Yjifk4TFc2Cer3","xposts":[["探店笔记","腾冲美食｜季老板的火塘 · 腾冲火山石烤肉","https://www.xiaohongshu.com/explore/5f7dca9800000000010058e6"]],"detail":"一位在李家巷堂食的作者推荐孜然羊肉和包浆豆腐。门面照片来自较早的笔记，预订时再确认七人座位、通风和台阶。","phone":"15331539320","more":["https://www.wingontravel.com/discovery/restaurant-31402328"],"precision":"街区示意","pics":[{"file":"source-jix7.webp","caption":"李家巷店入口与餐位 · karenchow 摄","url":"https://www.xiaohongshu.com/explore/5f7dca9800000000010058e6","exact":true,"src":"dining--source-jix7.webp"},{"file":"ji_1.jpg","caption":"火山石桌上烤肉","url":"https://post.smzdm.com/p/adwrxo8p/","exact":true,"src":"dining--ji_1.jpg"}]},{"name":"牛牛家铜瓢牛肉（和顺古镇店）","area":"和顺","address":"水碓村委会上2小组45号","food":"清汤铜瓢牛肉、时蔬","why":"在水碓村吃一锅热汤，适合包车日回来后少折腾。预订时问七人桌，辣蘸水分开。","lat":25.008412,"lng":98.457636,"coords":{"lat":25.008412,"lng":98.457636,"system":"gcj02"},"id":"niu","region":"和顺","price":84,"count":6566,"shop":"牛牛家铜瓢牛肉(和顺古镇店)","url":"https://www.dianping.com/shop/iEzb1qNxCOowcmuK","xposts":[["肉丸小姐","和顺古镇排名前三好吃的店我都吃啦✌️","https://www.xiaohongshu.com/explore/6991d9c90000000016008b35"],["快乐小废物","和顺古镇｜美食自存","https://www.xiaohongshu.com/explore/6980c25f000000002202dc4a"]],"detail":"肉丸小姐带着老人孩子点了清汤锅，锅里有南瓜、藕和萝卜。另一篇说下午错峰时人少。","phone":"13987528171","more":["https://www.amap.com/place/B0FFHEOWBF"],"precision":"门店参考点","pics":[{"file":"niu_0.jpg","caption":"牛牛家敞开的临街餐厅","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/696/16141429.html","exact":true,"src":"dining--niu_0.jpg"},{"file":"niu_1.jpg","caption":"铜瓢牛肉锅","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/696/16141429.html","exact":true,"src":"dining--niu_1.jpg"}]},{"name":"梦幻德宏","area":"芒市","address":"胞波路46号","food":"手抓饭、手工圆子、泡鲁达","why":"小红书夏歪歪把这家排在双塔之后，喜欢泡鲁达。人多可补一份圆子，元旦先订位。","lat":24.437845,"lng":98.573719,"coords":{"lat":24.437845,"lng":98.573719,"system":"gcj02"},"id":"meng","region":"芒市","price":51,"count":2428,"shop":"梦幻德宏·十年傣味·现炒云南菜","url":"https://www.dianping.com/shop/k7E8IlnCBpfSfHTX","xposts":[["夏歪歪","芒市一日游存档｜硬核图文攻略版","https://www.xiaohongshu.com/explore/6aa0cdec000000002900c7d0"],["Yumi酱～","芒市18家美食红黑榜｜J人实测避坑版！","https://www.xiaohongshu.com/explore/6add9432000000003102c395"]],"detail":"夏歪歪的路线也把午饭放在双塔之后。有人喜欢泡鲁达，也有人嫌过甜，先分一份试试。","phone":"06922100123","more":["https://map.gaode.com/place/B0FFGCX1QB"],"precision":"门店参考点","pics":[{"file":"city-meng-0.jpg","caption":"胞波路店内的壁画与餐桌","url":"https://k.sina.com.cn/article_1823348853_6cae187502001a7m6.html","exact":true,"src":"dining--city-meng-0.jpg"},{"file":"city-meng-1.jpg","caption":"梦幻手抓饭配三色饭团与干巴","url":"https://k.sina.com.cn/article_1823348853_6cae187502001a7m6.html","exact":true,"src":"dining--city-meng-1.jpg"}]},{"name":"品德宏·孔雀宴的发源地（金塔园店）","area":"芒市","address":"文蚌路，按金塔园店导航，门牌资料有差异","food":"孔雀宴、景颇手抓饭、香茅草烤鱼","why":"七人最适合分食孔雀宴，先问适用人数、熟食搭配及辣味酱汁能否另盛。别误订翡翠路店。","lat":24.435879,"lng":98.573759,"coords":{"lat":24.435879,"lng":98.573759,"system":"gcj02"},"id":"pin","region":"芒市","price":62,"count":4796,"shop":"品德宏·孔雀宴的发源地(金塔园店)","url":"https://www.dianping.com/shop/l5AwthGsEev7CavC","xposts":[],"detail":"点评核的是金塔园店。宴席分量及价格需另询，未拿其他分店的笔记代替。","phone":"","more":["https://www.pindehong.com/","https://www.amap.com/place/B0FFJM3QP4"],"precision":"街区示意","pics":[{"file":"city-pin-0.jpg","caption":"金塔园店的庭院与水车","url":"https://gs.ctrip.com/html5/you/foods/Mangshi2199/24671747.html","exact":true,"src":"dining--city-pin-0.jpg"},{"file":"city-pin-1.jpg","caption":"孔雀宴的整桌摆盘","url":"https://gs.ctrip.com/html5/you/foods/Mangshi2199/24671747.html","exact":true,"src":"dining--city-pin-1.jpg"}]},{"name":"勐焕傣家（红旗路店）","area":"芒市","address":"红旗路7号","food":"香茅草烤鱼、小米辣炒牛肉","why":"不订整套宴席时可选这家，先问清淡菜和元旦午市，早些到店。","lat":24.44,"lng":98.59,"coords":{"lat":24.44,"lng":98.59,"system":"gcj02"},"id":"dai","region":"芒市","price":61,"count":1740,"shop":"勐焕傣家","url":"https://www.dianping.com/shop/G7DqQdjNjXHG3ldG","xposts":[],"detail":"点评列表显示三棵树客运站商圈，红旗路地址另据地图。到店前请再确认。","phone":"","more":["https://www.amap.com/place/B02B40M9XV"],"precision":"街区示意","pics":[{"file":"city-dai-0.jpg","caption":"红旗路店内座位 · 点评用户 Julie_mana","url":"https://travel.ifeng.com/c/8cbwbNMYxRo","exact":true,"src":"dining--city-dai-0.jpg"},{"file":"city-dai-1.jpg","caption":"香茅草烤鱼 · 点评用户菲菲菲菲菲菲","url":"https://travel.ifeng.com/c/8cbwbNMYxRo","exact":true,"src":"dining--city-dai-1.jpg"}]},{"name":"傣故里花园餐厅 · 坝派店","area":"腾冲 · 坝派巨泉","address":"荷花镇民团社区坝派1组7号","food":"油炸五花肉、酸味撒撇，另问鱼和蔬菜","why":"先在坝派午饭，再去巨泉，最后去荷花泡温泉。问能否留车、安排靠门的七人桌。","lat":null,"lng":null,"precision":"村落示意","anchor":"bapai","day":"12.29","id":"ba","region":"腾冲","price":55,"count":549,"shop":"傣故里花园餐厅·民族菜(坝派店)","url":"https://www.dianping.com/shop/HaJRD1vbP5ayQP44","xposts":[["Hey!Ethan","如果可以，我想在坝派这浪费半天时间","https://www.xiaohongshu.com/explore/69911e0d000000000a03326a"],["爱吃腌菜膏","在腾冲！再也不怕吃不到正宗的傣味😋","https://www.xiaohongshu.com/explore/685abd59000000001100191a"]],"detail":"Hey!Ethan 在院内用餐后直接步行去巨泉。另一篇也提到旁边停车场较大，适合九座车先落客。","phone":"","more":["https://www.tengchong.gov.cn/info/22371/5935893.htm","https://www.tengchong.gov.cn/info/9661/5814583.htm"],"pics":[{"file":"source-ba.webp","caption":"傣故里坝派店的花园与室外餐位 · 大众点评","url":"https://www.dianping.com/shop/HaJRD1vbP5ayQP44","exact":true,"src":"dining--source-ba.webp"},{"file":"source-baf.webp","caption":"炸五花肉、撒撇与炒螺蛳 · 爱吃腌菜膏","url":"https://www.xiaohongshu.com/explore/685abd59000000001100191a","exact":true,"src":"dining--source-baf.webp"}]},{"name":"大地茶海餐厅","area":"腾冲 · 大地茶海","address":"清水乡大地茶海森林康养基地西侧约290米","food":"茶山焖鸡、葱香土豆、粑粑，可另问清淡时蔬","why":"适合茶园散步后直接吃早午饭。小红书有带父母在餐厅看飞机的记录。高德列电话 13708758363，建议先问七人窗边桌和少盐做法。","lat":24.929057,"lng":98.490955,"system":"gcj02","precision":"门店参考点","anchor":"teasea","day":"12.29","coords":{"lat":24.929057,"lng":98.490955,"system":"gcj02"},"id":"teafood","region":"腾冲","price":92,"count":695,"shop":"大地茶海餐厅","url":"https://www.dianping.com/shop/G2xPAi4UkSivImtS","xposts":[["TXT就是田笑桃","带着父母去旅行|承包整片茶园当茶农🍃","https://www.xiaohongshu.com/explore/6996b4b3000000000a03fde4"],["小张退休日记","云南腾冲｜大地茶海🍵 随手一拍都出片","https://www.xiaohongshu.com/explore/6b275324000000000b006027"]],"detail":"有作者带父母坐在餐厅看飞机，另一位提醒茶园体验和餐饮另外收费。","phone":"13708758363","more":["https://www.amap.com/place/B0IUUBH67K"],"pics":[{"file":"rural_teafood_0.jpg","caption":"大地茶海临窗茶座","exact":true,"url":"https://gs.ctrip.com/html5/you/foods/fooddetail/696/25039111.html","src":"dining--rural_teafood_0.jpg"},{"file":"rural_teafood_1.jpg","caption":"茶园合菜、土豆与粑粑","exact":true,"url":"https://gs.ctrip.com/html5/you/foods/fooddetail/696/25039111.html","src":"dining--rural_teafood_1.jpg"}]},{"name":"坝派溪谷曼傣餐厅","area":"腾冲 · 坝派巨泉","address":"荷花镇民团村坝派三社，金银堆旁","lat":null,"lng":null,"anchor":"bapai","precision":"村落示意","food":"傣味家常菜，可问烤鱼、米饭和炒时蔬","why":"若傣故里排队，就在坝派村换店，不必赶到温泉再吃。点评评价量较小，村里游记未指明这家，先核当天菜单。","id":"xi","region":"腾冲","price":75,"count":8,"shop":"坝派溪谷曼傣餐厅","url":"https://www.dianping.com/shop/H8MqSm0LFIsu1bqh","xposts":[["5和7的旅行抄作业","腾冲被严重低估的秘境！现实版莫奈花园🖼️ ","https://www.xiaohongshu.com/explore/6a801c1b0000000024025b57"]],"detail":"笔记只提到巨泉附近的傣餐与烤鱼，未点名此店。以点评门店和地址为依据。","phone":"","more":["https://www.tengchong.gov.cn/info/22371/5818033.htm"],"pics":[{"file":"source-xi.webp","caption":"溪谷曼傣木门、院子与餐桌 · 大众点评","url":"https://www.dianping.com/shop/H8MqSm0LFIsu1bqh","exact":true,"src":"dining--source-xi.webp"},{"file":"rural_xi_1.jpg","caption":"德宏傣味香茅烤鱼","exact":false,"url":"https://www.mmgpmedia.com/static/content/HQ/2024-06-06/1248258798763130880.html","src":"dining--rural_xi_1.jpg"}]},{"name":"和睦村茶花宴中餐社","area":"腾冲 · 和睦茶花村","address":"马站乡和睦村，向村委会确认当天接待点","food":"柴火茶花宴、红花茶籽油炒菜，问能否加茶油鸡","why":"和睦村看完古茶树就近吃茶油饭。游客提过村委会接待、按套餐供应，先报人数，确认当天具体院子。","lat":null,"lng":null,"precision":"村落示意","anchor":"camellia","day":"12.30","id":"flower","region":"腾冲","price":0,"count":0,"shop":"","url":"","xposts":[["溜溜的她","腾冲和睦村古树红山茶","https://www.xiaohongshu.com/explore/6992dc140000000028023b5b"],["02MuMu","腾冲人少系列之和睦茶花村","https://www.xiaohongshu.com/explore/69875ea7000000001a01fd5c"]],"detail":"村委会接待、套餐形式来自作者评论。没有核到独立点评餐厅页。","phone":"","more":["https://www.tengchong.gov.cn/info/9519/5471623.htm"],"pics":[{"file":"hemubuild.jpg","caption":"和睦村木屋与村巷，订餐时请确认接待院落","url":"https://www.thepaper.cn/newsDetail_forward_16454505","exact":false,"src":"dining--hemubuild.jpg"},{"file":"rural_flower_0.jpg","caption":"和睦村柴火灶与茶油宴","exact":false,"url":"https://k.sina.cn/article_2131691740_7f0f08dc02001lt5q.html","src":"dining--rural_flower_0.jpg"},{"file":"qiaomai.jpg","caption":"和睦村委会后农家乐的苦荞米线 · 茳阳摄","url":"https://k.sina.cn/article_2131691740_7f0f08dc02001lt5q.html","exact":false,"type":"村内菜式","src":"dining--qiaomai.jpg"}]},{"name":"五道溪大本营荒野厨房","area":"腾冲 · 林家铺","address":"曲石镇林家铺监测站上山公路沿线，请司机确认五道溪大本营入口","food":"山野火锅，先问清汤和室内桌","why":"徒步组下山后乘车去吃火锅。请司机确认停车位置和接送安排，别让全家在山脚等。","lat":null,"lng":null,"precision":"林家铺方向示意","anchor":"forest","day":"12.30","id":"wild","region":"腾冲","price":94,"count":82,"shop":"五道溪大本营·荒野厨房","url":"https://www.dianping.com/shop/GaNUZRGc9jSnOijZ","xposts":[["卢卢Lemon","没请向导走了个高黎贡五道溪环线","https://www.xiaohongshu.com/explore/6b10cb52000000001b0283c3"],["商家说明","五道环线徒步通往五道溪大本营荒野厨房线","https://www.xiaohongshu.com/explore/6b055b2000000000220388b1"]],"detail":"商家介绍的是从环线走到餐厅、用餐后送回林家铺的安排。本次走原路折返，需请司机另行确认入口到餐厅的接驳。","phone":"","more":["https://www.sina.cn/news/detail/5295258611225270.html"],"pics":[{"file":"rural_wild_0.jpg","caption":"高黎贡山林间铜锅座席","exact":false,"url":"https://gs.ctrip.com/html5/you/sight/tengchong696/134076609.html","src":"dining--rural_wild_0.jpg"},{"file":"rural_wild_1.jpg","caption":"高黎贡山野菜铜锅","exact":false,"url":"https://you.ctrip.com/sight/tengchong696/134076609.html","src":"dining--rural_wild_1.jpg"},{"file":"source-wild.webp","caption":"五道溪大本营的林间宣传照 · 大众点评","url":"https://www.dianping.com/shop/GaNUZRGc9jSnOijZ","exact":true,"type":"商家供图","src":"dining--source-wild.webp"}]},{"name":"结香人家龙氏非遗古纸传承体验馆","area":"腾冲 · 界头","address":"界头镇新庄村龙上寨，造纸博物馆东北侧约30米","food":"农家鸡、当季蔬菜，按人数和预算预订","why":"若能在午饭前到界头，优先这家。小红书作者回复说做饭较慢，鸡要现杀，可先报人数、预算和开饭时间，利用等待时间参观博物馆。","lat":25.43728,"lng":98.680176,"system":"gcj02","precision":"高德近似坐标","anchor":"paper","day":"12.30","coords":{"lat":25.43728,"lng":98.680176,"system":"gcj02"},"id":"papermeal","region":"腾冲","price":0,"count":66,"shop":"结香人家龙氏非遗古纸传承体验馆","url":"https://www.dianping.com/shop/H8TebidVjS3CiRkj","xposts":[["Fiona不是公主","高黎贡造纸博物馆🤩","https://www.xiaohongshu.com/explore/6a7db46a00000000290325ba"],["16","腾冲📜体验高黎贡古法造纸","https://www.xiaohongshu.com/explore/69bfadad00000000210132f7"]],"detail":"Fiona 在评论里说可先报人数和开饭时间。点评归类为购物，未用工坊消费当餐费。","phone":"13108842695","more":["https://ditu.amap.com/place/B0FFJXJI3Q"],"pics":[{"file":"rural_papermeal_0.jpg","caption":"结香人家门头（2018 年）","exact":true,"url":"https://k.sina.com.cn/article_1718386617_666c7fb9001007f5p.html","src":"dining--rural_papermeal_0.jpg"},{"file":"rural_papermeal_1.jpg","caption":"云南炖土鸡","exact":false,"url":"https://english.yunnan.cn/html/2021/flavor_0210/22935.html","src":"dining--rural_papermeal_1.jpg"}]},{"name":"小芳傣味园","area":"保山 · 潞江坝","address":"潞江坝，以弗（新寨）咖啡庄园至比顿一线，出发前需核准落点","food":"柠檬撒、香茅排骨、炸肉皮，另配热汤或蔬菜","why":"最顺路的午餐选择。请司机核对隆阳区门店和停车点，笔记中当次人均四十多元。","lat":null,"lng":null,"precision":"潞江坝行程示意","anchor":"xinzhai","day":"12.31","id":"fang","region":"保山","price":0,"count":2,"shop":"小芳傣味园","url":"https://www.dianping.com/shop/H6sPseaMIQbw0Nom","xposts":[["旺旺小小苏","腾冲出发｜自驾1.5h保山潞江坝一日游","https://www.xiaohongshu.com/explore/69c3d795000000001f000dfd"]],"detail":"旺旺小小苏实走新寨、午餐、比顿这条线。点评仅有两条评价，位置先请司机确认。","phone":"","more":[],"pics":[{"file":"source-fang5.webp","caption":"小芳傣味园门头和停车处 · 旺旺小小苏","url":"https://www.xiaohongshu.com/explore/69c3d795000000001f000dfd","exact":true,"src":"dining--source-fang5.webp"},{"file":"source-fang.jpg","caption":"小芳傣味园的傣味合菜 · 大众点评","url":"https://www.dianping.com/shop/H6sPseaMIQbw0Nom","exact":true,"src":"dining--source-fang.jpg"}]},{"name":"比顿咖啡产业文化园 · 傣味咖啡宴","area":"保山 · 比顿咖啡产业文化园","address":"隆阳区潞江镇小平田热经所，比顿咖啡产业文化园内","food":"先问咖啡撒撇、傣家烤鱼、时令花菜","why":"在下午的目的地吃饭，减少上下车。资料显示园内提供特色咖啡宴，先问是否接待七人散客及起订人数。不要误选和顺古镇或赧浒分店。","lat":null,"lng":null,"precision":"园区示意","anchor":"coffee","day":"12.31","id":"biton","region":"保山","price":0,"count":544,"shop":"比顿咖啡产业文化园","url":"https://www.dianping.com/shop/laioAf0kML50xMSQ","xposts":[["卡比滚滚","云南自驾之旅 Day5 保山咖啡庄园","https://www.xiaohongshu.com/explore/6a7ddc9f0000000033013d7c"]],"detail":"点评与笔记指向园区，未确认宴席价格。咖啡宴需单独联系园方核实。","phone":"","more":["https://www.jpdmt.cn/newsinfo/7507408.html","https://www.baoshan.gov.cn/info/5730/10190174.htm"],"pics":[{"file":"city-biton-0.png","caption":"园区音乐咖啡馆 · 隆阳区委宣传部","url":"https://finance.sina.cn/2024-04-08/detail-inaramre4518657.d.html","exact":true,"src":"dining--city-biton-0.png"},{"file":"city-biton-1.jpg","caption":"比顿园内的傣味咖啡宴","url":"https://www.sohu.com/a/589922727_121124423","exact":true,"src":"dining--city-biton-1.jpg"}]},{"name":"乎壳咖啡庄园 · 一坝餐厅","area":"保山 · 新寨村","address":"隆阳区潞江镇新寨村大坪子，乎壳咖啡庄园内","lat":25.02,"lng":98.82,"precision":"庄园区域示意","food":"傣味家常菜、咖啡炖鸡，先问当日供应","why":"若想坐着吃饭看山景，先确认一坝餐厅是否接待非住客。进山道路有弯，若与新寨行程冲突就选小芳。点评数据是咖啡店，不能当午餐报价。","coords":{"lat":25.02,"lng":98.82,"system":"gcj02"},"id":"huke","region":"保山","price":0,"count":686,"shop":"乎壳咖啡","url":"https://www.dianping.com/shop/H7PZq5YAfpgXYkgK","xposts":[["卡比滚滚","云南自驾之旅 Day5 保山咖啡庄园","https://www.xiaohongshu.com/explore/6a7ddc9f0000000033013d7c"]],"detail":"笔记说上山道路弯多，人多时要等。点评对应咖啡店，午餐信息来自庄园餐饮资料。","phone":"","more":["https://www.amap.com/place/B0JDYU0D2I","https://hotels.ctrip.com/hotels/111573597.html"],"pics":[{"file":"city-huke-0.jpg","caption":"一坝餐厅的木质餐桌和山景","url":"https://sg.trip.com/hotels/baoshan-hotel-detail-111573597/hotel/?locale=en-SG","exact":true,"src":"dining--city-huke-0.jpg"},{"file":"city-huke-1.jpg","caption":"潞江坝咖啡煮鸡，当地菜式参考","url":"https://www.baoshan.gov.cn/info/7792/10340164.htm","exact":false,"src":"dining--city-huke-1.jpg"}]},{"name":"和睦村民俗体验点","area":"腾冲 · 和睦茶花村","address":"马站乡和睦村，向村里确认民俗体验点及落客处","food":"茶油宴、臭油灯炖鸡、砂锅豆腐炖鱼","why":"想看榨茶油、坐下吃家常菜，可以提前约这里。订餐时说清楚是民俗体验点，和村委会后的农家乐分开确认。","lat":null,"lng":null,"precision":"村落示意","anchor":"camellia","day":"12.30","id":"folk","region":"腾冲","price":0,"count":0,"shop":"","url":"","xposts":[],"detail":"腾冲文旅的实地介绍区分了村内两个用餐点。此处需提前预约，尚未找到独立的点评或小红书门店评价。","phone":"","more":["https://k.sina.cn/article_2131691740_7f0f08dc02001lt5q.html"],"pics":[{"file":"folk0.jpg","caption":"和睦民俗体验点 · 茶油压制工艺屋，徐俊摄","url":"https://k.sina.cn/article_2131691740_7f0f08dc02001lt5q.html","exact":true,"src":"dining--folk0.jpg"},{"file":"folk1.jpg","caption":"民俗体验点的腾冲家常菜，徐俊摄","url":"https://k.sina.cn/article_2131691740_7f0f08dc02001lt5q.html","exact":true,"src":"dining--folk1.jpg"}]}];
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), by=id=>P.find(p=>p.id===id),get=(k,d)=>{try{return JSON.parse(localStorage.getItem('yn26'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('yn26'+k,JSON.stringify(v))}catch{}},fresh=p=>p.refs.filter(k=>!k.startsWith('old')).length;
 const fav=new Set(get('likes',[])), all=Object.keys(S), older=all.filter(k=>k.startsWith('old')).length,nc=Object.values(S).filter(v=>v[7]).length;
 
-if(book)$('private').innerHTML='<b>'+esc(book[0])+'</b><p>'+esc(book[1])+'　｜　'+esc(book[2])+'</p><p>'+esc(book[3])+'</p>';
+if(book&&$('private'))$('private').innerHTML='<b>'+esc(book[0])+'</b><p>'+esc(book[1])+'　｜　'+esc(book[2])+'</p><p>'+esc(book[3])+'</p>';
 const here=p=>p.coords?toWgs(p.coords):[p.lat,p.lng],map=L.map('map',{scrollWheelZoom:false,maxZoom:16,minZoom:5}),rmap=L.map('rmap',{scrollWheelZoom:false,maxZoom:16,minZoom:5}),layers=L.layerGroup().addTo(map),rl=L.layerGroup().addTo(rmap);
 for(let m of [map,rmap])m.attributionControl.setPrefix(false);
 const streets=[map,rmap].map(m=>localBasemap(m));
@@ -235,7 +316,7 @@ plan30();
 function showPlan(){
  $('twoPlans').hidden=active!==3;
  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',String(split===(b.dataset.plan==='split'))));
- $('charter30').textContent=split?'分组 · 和睦茶花村与林家铺，需加车':'全家 · 和睦茶花村与界头造纸';
+ if($('charter30'))$('charter30').textContent=split?'分组 · 和睦茶花村与林家铺，需加车':'全家 · 和睦茶花村与界头造纸';
  $('map30').hidden=scope!=='3';
  $('map30').textContent=split?'12.30 方案一 · 茶花村与徒步分组':'12.30 方案二 · 茶花村与造纸';
 }
@@ -376,22 +457,70 @@ function showDay(){showPlan();
  $('dayMapJump').onclick=e=>{e.preventDefault();$('dayMapStart').scrollIntoView({behavior:'smooth',block:'start'})};
  $('mealJump').onclick=()=>{$('mealOptions').open=true;$('mealOptions').scrollIntoView({behavior:'smooth',block:'start'})};
 }
-$('logExport').onclick=exportDriver;
+if($('logExport'))$('logExport').onclick=exportDriver;
+let atlasMode=false,atlasSelected=null,previewPlaces=[],previewIndex=0,previewSyncTimer=null,previewIsMoving=false,listReturnY=0;
+function isAtlasMapVisible(){return atlasMode&&!$('atlas').hidden}
 function pins(){
+ if(!isAtlasMapVisible())return;
  layers.clearLayers();towns(map,layers);let sets=[];
  for(let p of shown){let a=map.latLngToLayerPoint(here(p)),g=sets.find(s=>s.a.distanceTo(a)<52);if(g)g.ps.push(p);else sets.push({a,ps:[p]})}
- for(let g of sets){let p=g.ps[0],n=g.ps.length,group=n>1,dining=g.ps.every(z=>z.eat),some=g.ps.some(z=>z.eat),icon=group?makeIcon(n+' 处','cluster '+(dining?'dinner':some?'mixed':''),56):p.eat?makeIcon(foodIcon,'pin dinner'):makeIcon(p.score,'pin '+(p.score>=80?'':p.score>=65?'mid':'low')),title=group?g.ps.slice(0,5).map(z=>z.name).join('、')+(n>5?' 等':''):p.name+' · '+(p.eat?cost(p):p.score);
+ for(let g of sets){let p=g.ps.find(z=>z.id===atlasSelected?.id)||g.ps[0],n=g.ps.length,group=n>1,dining=g.ps.every(z=>z.eat),some=g.ps.some(z=>z.eat),selected=g.ps.some(z=>z.id===atlasSelected?.id);
+ let icon=group?makeIcon(n+' 处','cluster '+(dining?'dinner':some?'mixed':'')+(selected?' is-selected':''),56):p.eat?makeIcon(foodIcon,'pin dinner'+(selected?' is-selected':'')):makeIcon(p.score,'pin '+(p.score>=80?'':p.score>=65?'mid':'low')+(selected?' is-selected':'')),title=group?g.ps.slice(0,5).map(z=>z.name).join('、')+(n>5?' 等':''):p.name+' · '+(p.eat?cost(p):p.score);
  let m=L.marker(here(p),{icon,title,alt:title}).addTo(layers).bindTooltip(esc(title),{direction:'top',offset:[0,-15]});
- m.on('click',()=>{if(!group)return p.eat?openFood(p.id):showPlace(p.id);
- let bounds=L.latLngBounds(g.ps.map(here));if(map.getBoundsZoom(bounds,false,L.point(90,90))>map.getZoom()&&map.getZoom()<15&&bounds.getNorthEast().distanceTo(bounds.getSouthWest())>220){map.fitBounds(bounds,{padding:[45,45],maxZoom:16,animate:false});return}
- openModal('<h2>附近的 '+n+' 处选择</h2><p class="sub">餐厅和景点可能共用片区位置，点击分别查看。</p>'+g.ps.map(row).join(''))})}
+ m.on('click',()=>{if(!group){selectAtlasPlace(p,true);return}
+ let bounds=L.latLngBounds(g.ps.map(here));selectAtlasPlace(p,true,g.ps,false);
+ if(map.getBoundsZoom(bounds,false,L.point(90,90))>map.getZoom()&&map.getZoom()<15&&bounds.getNorthEast().distanceTo(bounds.getSouthWest())>220){map.fitBounds(bounds,{padding:[45,45],maxZoom:16,animate:false})}})}
 }
 map.on('zoomend',pins);
-function fit(){if(shown.length)map.fitBounds(shown.map(here),{padding:[42,56],maxZoom:14,animate:false});pins()}
-$('fit').onclick=()=>{fit();window.tcNativeAtlasRefresh?.()};
-function setAtlasTouch(on){$('atlasCanvas').classList.toggle('map-engaged',on);$('mapTouch').setAttribute('aria-pressed',String(on));$('mapTouch').textContent=on?'完成地图操作':'操作地图';setTimeout(()=>{map.invalidateSize();fit();window.tcNativeAtlasRefresh?.()},80)}
-$('mapTouch').onclick=()=>setAtlasTouch(!$('atlasCanvas').classList.contains('map-engaged'));
-$('listJump').onclick=e=>{e.preventDefault();setAtlasTouch(false);$('list').scrollIntoView({behavior:'smooth',block:'start'})};
+function fit(){if(!isAtlasMapVisible())return;if(shown.length)map.fitBounds(shown.map(here),{padding:[38,38],maxZoom:14,animate:false});pins()}
+function cardPreview(p){
+ let imgs=p.eat?'<div class="map-card-imgpair">'+p.pics.slice(0,2).map(o=>'<img loading="lazy" alt="'+esc(o.caption)+'" src="'+esc(o.src)+'">').join('')+'</div>':'<img loading="lazy" class="map-card-img" src="'+esc(p.cover)+'" alt="'+esc(p.name)+'">';
+ return '<article class="map-card" data-preview="'+esc(p.id)+'"><div class="map-card-main">'+imgs+'<div><h3>'+esc(p.name)+'</h3><p class="mini-meta">'+(p.eat?esc(p.area)+' · '+cost(p):esc(p.region)+' · '+p.score+' 分 · '+esc(p.drive))+'</p><p class="mini-desc">'+esc(p.eat?p.food:placeIntro(p))+'</p></div></div><div class="map-card-actions"><button class="chip" '+(p.eat?'data-food':'data-id')+'="'+p.id+'">查看详情</button><a target="_blank" rel="noopener noreferrer" href="'+esc(amapPlaceLink(p))+'">高德地图 ↗</a></div></article>';
+}
+function distance(a,b){let x=here(a),y=here(b);return Math.hypot((x[1]-y[1])*.91,x[0]-y[0])}
+function renderPreview(p,group){
+ previewPlaces=p?[p,...shown.filter(q=>q.id!==p.id).sort((a,b)=>distance(p,a)-distance(p,b))]:[];
+ if(group?.length>1){let wanted=new Set(group.map(x=>x.id));previewPlaces=[p,...group.filter(q=>q.id!==p.id),...previewPlaces.filter(q=>!wanted.has(q.id))]}
+ $('mapCards').innerHTML=previewPlaces.map(cardPreview).join('')||'<div class="empty">没有匹配地点，请调整筛选。</div>';
+ previewIndex=0;previewIsMoving=true;$('mapCards').scrollLeft=0;requestAnimationFrame(()=>{previewIsMoving=false;paintPreview()});
+}
+function paintPreview(){document.querySelectorAll('#mapCards .map-card').forEach((e,i)=>e.classList.toggle('is-selected',i===previewIndex));$('previewCount').textContent=previewPlaces.length?(previewIndex+1)+' / '+previewPlaces.length:'0 处';$('prevCard').disabled=previewIndex<=0;$('nextCard').disabled=previewIndex>=previewPlaces.length-1;}
+function moveToPlace(p,zoom=false){if(!p||!isAtlasMapVisible())return;
+ if(zoom)map.setView(here(p),Math.max(map.getZoom()||9,13),{animate:false});else map.panTo(here(p),{animate:false});
+ pins();window.tcNativeSelect?.(p,zoom)
+}
+function selectAtlasPlace(p,reorder=true,group=null,center=true){
+ if(!p||!shown.some(q=>q.id===p.id))return;
+ atlasSelected=p;
+ if(reorder)renderPreview(p,group);else{previewIndex=previewPlaces.findIndex(q=>q.id===p.id);paintPreview()}
+ if(center)moveToPlace(p,false);else{pins();window.tcNativeAtlasHighlight?.()}
+}
+function goCard(i){
+ if(!previewPlaces.length)return;
+ i=Math.max(0,Math.min(previewPlaces.length-1,i));let card=$('mapCards').children[i];if(!card)return;
+ previewIndex=i;atlasSelected=previewPlaces[i];previewIsMoving=true;
+ const left=card.offsetLeft-$('mapCards').offsetLeft-($('mapCards').clientWidth-card.clientWidth)/2;
+ $('mapCards').scrollTo({left:Math.max(0,left),behavior:'smooth'});paintPreview();moveToPlace(atlasSelected,false);
+ clearTimeout(previewSyncTimer);previewSyncTimer=setTimeout(()=>previewIsMoving=false,420)
+}
+$('mapCards').addEventListener('scroll',()=>{if(previewIsMoving||!previewPlaces.length)return;clearTimeout(previewSyncTimer);previewSyncTimer=setTimeout(()=>{
+ let rect=$('mapCards').getBoundingClientRect(),x=(rect.left+rect.right)/2,idx=0,best=Infinity;
+ [...$('mapCards').children].forEach((e,i)=>{let a=e.getBoundingClientRect(),dist=Math.abs((a.left+a.right)/2-x);if(dist<best){best=dist;idx=i}});
+ if(idx!==previewIndex){previewIndex=idx;atlasSelected=previewPlaces[idx];paintPreview();moveToPlace(atlasSelected,false)}
+},110)});
+$('prevCard').onclick=()=>goCard(previewIndex-1);$('nextCard').onclick=()=>goCard(previewIndex+1);
+$('mapCards').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goCard(previewIndex+(e.key==='ArrowRight'?1:-1))}});
+function setAtlasMode(on,focus=null){
+ if(on&&$('atlas').hidden)return;
+ if(on&&!atlasMode)listReturnY=window.scrollY;
+ atlasMode=on;$('atlas').classList.toggle('atlas-map-open',on);document.body.classList.toggle('atlas-open-body',on);
+ if(!on){window.tcNativeHideAtlas?.();requestAnimationFrame(()=>{if(!$('atlas').hidden)window.scrollTo({top:listReturnY,behavior:'instant'})});return}
+ atlasSelected=focus||shown.find(q=>q.id===atlasSelected?.id)||shown[0]||null;renderPreview(atlasSelected);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!isAtlasMapVisible())return;map.invalidateSize({animate:false});fit();if(focus)moveToPlace(focus,true);window.tcNativeAtlasRefresh?.();if(focus)window.tcNativeLocate?.(focus)}));
+}
+$('openAtlasMap').onclick=()=>setAtlasMode(true);$('closeAtlasMap').onclick=$('mapListToggle').onclick=()=>setAtlasMode(false);
+$('fit').onclick=()=>{if(!isAtlasMapVisible())return;fit();window.tcNativeAtlasRefresh?.()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&atlasMode&&!modal.open&&!light.open)setAtlasMode(false)});
 $('routeTouch').onclick=()=>{let passive=$('dailyRoutes').classList.toggle('map-passive');$('routeTouch').textContent=passive?'操作地图':'完成地图操作';$('routeTouch').setAttribute('aria-pressed',String(!passive))};
 
 function row(p){return p.eat?'<button class="row eatrow" data-food="'+p.id+'">'+dinnerLabel(p)+'</button>':'<button class="row" data-id="'+p.id+'"><img loading="lazy" alt="'+esc(p.name)+'笔记预览" src="'+p.cover+'"><div><small>'+p.region+' · '+p.drive+'</small><strong>'+(fav.has(p.id)?'★ ':'')+p.name+'</strong><p>'+esc(placeIntro(p))+'</p></div><div class="score '+(p.id==='tea'?'orange':'')+'">'+p.score+'<small>'+(p.id==='tea'?'暂评':'综合分')+'</small></div></button>'}
@@ -408,19 +537,22 @@ function refresh(){showPlan();
  let data=kind==='全部'?[...P,...R]:kind==='餐厅'?R:P;
  shown=data.filter(p=>(scope==='all'||inDay(+scope,p.id))&&(filter==='全部'||(filter==='收藏'?fav.has(p.id):filter==='少爬坡'?!p.eat&&p.nums[1]>=8:filter==='保山方向'?['潞江坝','保山','龙陵'].includes(p.region):filter==='和顺'?p.region==='和顺'||p.id==='heshun':filter==='腾冲'?['腾冲','和顺','界头'].includes(p.region):filter===p.region))&&[p.name,p.region,p.area,p.category,p.lead,p.food,p.address,p.reason].join('').includes(query)).sort((a,b)=>{if(a.eat&&b.eat)return sort==='budget'?(a.price||900)-(b.price||900):0;if(a.eat||b.eat)return a.eat?1:-1;let i={family:1,view:2,culture:3}[sort];return (i?b.nums[i]-a.nums[i]:0)||b.score-a.score});
  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('on',b.dataset.filter===filter));document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind===kind));$('scope').value=scope;$('regionFilter').value=filter;
- let n=shown.filter(z=>z.eat).length;$('count').innerText=(shown.length-n)+' 处景点 · '+n+' 家餐厅';
+ let n=shown.filter(z=>z.eat).length;$('count').innerText=(shown.length-n)+' 处景点 · '+n+' 家餐厅';$('mapCount').innerText=shown.length+' 处地点';
  $('list').innerHTML=shown.map(p=>'<div class="atlas-entry">'+row(p)+'<a class="gaode-mini" target="_blank" rel="noopener noreferrer" href="'+esc(amapPlaceLink(p))+'">高德地址 ↗</a></div>').join('')||'<div class="empty">没有匹配结果。<button class="stop" id="clear">查看全部</button></div>';
- $('list').scrollTop=0;fit();window.tcNativeAtlasRefresh?.()
+ if(isAtlasMapVisible()){atlasSelected=shown.find(q=>q.id===atlasSelected?.id)||shown[0]||null;renderPreview(atlasSelected);fit();window.tcNativeAtlasRefresh?.()}
 }
 function resetAtlas(){filter=kind='全部';scope='all';sort='score';$('query').value=query=''}
-function locateSpot(p){if(modal.open)modal.close();resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();switchPage('atlas');map.setView(here(p),p.precision?.includes('示意')?13:15,{animate:false});pins();window.tcNativeLocate?.(p);layers.eachLayer(m=>{if(m.options.title?.startsWith(p.name+' ·'))m.openTooltip()})}
+function locateSpot(p){if(modal.open)modal.close();resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();switchPage('atlas');setAtlasMode(true,p)}
 function switchPage(page,scroll=true){
- for(let s of ['logistics','atlas','days'])$(s).hidden=s!==page;
+ if(page==='logistics')page='hotel';
+ if(atlasMode&&page!=='atlas')setAtlasMode(false);
+ for(let s of ['hotel','atlas','days'])$(s).hidden=s!==page;
  document.querySelectorAll('nav a').forEach(el=>{el.classList.toggle('current',el.hash==='#'+page);if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  try{history.replaceState(null,'','#'+page)}catch{}
- if(page==='atlas'){setAtlasTouch(false);map.invalidateSize();fit()}if(page==='days'){rmap.invalidateSize();showDay()}
+ if(page==='days'){rmap.invalidateSize();showDay()}
  window.tcNativePage?.(page);if(scroll)window.scrollTo({top:0,behavior:'instant'})
 }
+
 function dayFocus(i){active=i;$('dailyRoutes').classList.add('map-passive');$('routeTouch').textContent='操作地图';$('routeTouch').setAttribute('aria-pressed','false');showDay();let el=$('tabs').children[i];$('tabs').scrollLeft=el.offsetLeft-$('tabs').offsetLeft-15}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();switchPage(a.hash.slice(1))});
 $('export').onclick=exportDriver;
@@ -525,10 +657,58 @@ $('dailyOffline').addEventListener('toggle',()=>{if($('dailyOffline').open){rmap
 for(let p of [...P,...R])if(AMAP_COORDS[p.id]){let [lng,lat]=AMAP_COORDS[p.id];p.coords={lng,lat,system:'gcj02',precision:'POI'}}
 
 
+// User-initiated app deep links, with web fallback for unavailable apps or restrictive browsers.
+// Official docs: https://lbs.amap.com/api/amap-mobile/gettingstarted
+// https://pages.xiaohongshu.com/activity/deeplink
+function appSchemeFor(url,platform){
+ let u;try{u=new URL(url,location.href)}catch{return null}
+ const ios=platform==='ios',android=platform==='android';if(!ios&&!android)return null;
+ const href=(base,args)=>base+'?'+new URLSearchParams(args).toString();
+ const app='tengchong-travel-guide';
+ if(u.hostname==='www.xiaohongshu.com'||u.hostname==='xiaohongshu.com'){
+   let id=u.pathname.match(/\/(?:explore|discovery\/item)\/([a-f0-9]{24})(?:\/|$)/i)?.[1];
+   if(id)return 'xhsdiscover://item/'+id;
+   let keyword=u.searchParams.get('keyword');
+   if(u.pathname.includes('search')&&keyword)return href('xhsdiscover://search/result',{keyword,target_search:'notes'});
+ }
+ if(u.hostname==='uri.amap.com'||u.hostname==='www.amap.com'||u.hostname==='amap.com'||u.hostname==='ditu.amap.com'){
+   let poi=u.searchParams.get('poiid')||u.pathname.match(/\/place\/([A-Z0-9]+)/i)?.[1];
+   let id=poi?Object.keys(AMAP_POI).find(k=>AMAP_POI[k]===poi):null;
+   let p=id?(lookup(id)||(id==='library'?LIBRARY:null)):null;
+   let kw=u.searchParams.get('keyword')||(p?amapName(p):null);
+   // Prefer a verified POI ID for Android; otherwise use the provider's official name search.
+   if(android&&poi&&p&&(AMAP_COORDS[p.id]||p.coords?.precision==='POI'||p.precision==='门店参考点')){
+      let [lon,lat]=gcj(p);return href('amapuri://poi/detail',{poiname:amapName(p),lat,lon,poiid:poi});
+   }
+   if(kw){let city=p?amapCity(p):u.searchParams.get('city');let c=AMAP_CENTERS[city],args={sourceApplication:app,[ios?'name':'keywords']:kw,dev:'0'};
+     if(c){args.lon1=String(c[0]-.55);args.lat1=String(c[1]+.55);args.lon2=String(c[0]+.55);args.lat2=String(c[1]-.55)}
+     return href(ios?'iosamap://poi':'androidamap://poi',args)
+   }
+   if(u.pathname.endsWith('/dir')){let f=(u.searchParams.get('from')||'').split(','),t=(u.searchParams.get('to')||'').split(',');
+    if(f.length>=3&&t.length>=3){let vias=(u.searchParams.get('via')||'').split(';').filter(Boolean).map(x=>x.split(',')).filter(x=>x.length>=3),args={sourceApplication:app,slon:f[0],slat:f[1],sname:f.slice(2).join(','),dlon:t[0],dlat:t[1],dname:t.slice(2).join(','),dev:'0',t:u.searchParams.get('type')==='walk'?'2':'0',m:'0'};
+     if(vias.length)Object.assign(args,{vian:String(vias.length),vialons:vias.map(x=>x[0]).join('|'),vialats:vias.map(x=>x[1]).join('|'),vianames:vias.map(x=>x.slice(2).join(',')).join('|')});
+     return href(ios?'iosamap://path':'amapuri://route/plan/',args)
+    }
+   }
+ }
+ return null;
+}
+function mobilePlatform(){let ua=navigator.userAgent||'';return /iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'android':'desktop'}
+let pendingAppTimer;
+function hideAppFallback(){clearTimeout(pendingAppTimer);const d=$('appFallback');if(d)d.hidden=true}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideAppFallback()});window.addEventListener('pagehide',hideAppFallback);
+document.addEventListener('click',e=>{
+ let a=e.target.closest('a[href]');if(!a||a.dataset.webOnly||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ let deep=appSchemeFor(a.href,mobilePlatform());if(!deep)return;
+ e.preventDefault();hideAppFallback();const fallback=$('appFallback'),web=$('appFallbackLink');(a.closest('dialog[open]')||document.body).appendChild(fallback);web.href=a.href;
+ pendingAppTimer=setTimeout(()=>{if(!document.hidden)fallback.hidden=false},2200);
+ window.location.href=deep;
+},true);
+$('closeAppFallback').onclick=hideAppFallback;
 if(new URLSearchParams(location.search).get('map')==='local')$('dailyOffline').open=true;
 refresh();showDay();
-switchPage(['atlas','logistics','days'].includes(location.hash.slice(1))?location.hash.slice(1):'days',false);
-window.addEventListener('resize',()=>{if(!$('atlas').hidden){map.invalidateSize();fit()}if(!$('days').hidden){rmap.invalidateSize();drawRoute()}});
+switchPage(['atlas','logistics','hotel','days'].includes(location.hash.slice(1))?location.hash.slice(1):'days',false);
+window.addEventListener('resize',()=>{if(isAtlasMapVisible()){map.invalidateSize();fit();window.tcNativeAtlasRefresh?.()}if(!$('days').hidden){rmap.invalidateSize();drawRoute()}});
 
 
 </script><script src="amap-config.js"></script><script src="amap-native.js"></script></body></html>
