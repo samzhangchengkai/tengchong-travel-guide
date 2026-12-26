@@ -288,7 +288,7 @@ body.atlas-open-body{overflow:hidden}
  <section class="hotel-story"><div class="hotel-story-copy"><h2>住进老宅，慢慢感受和顺</h2><p>白天可以在水边散步、逛古镇，累了就回院子坐一坐。这里的木楼、雕花门窗和传统院落本身就很值得细看，傍晚亮灯后别有一种安静的气氛。</p></div><figure><img src="hotel--hall.jpg" alt="灯光点亮的院落正厅" width="339" height="206" loading="lazy"><figcaption>正厅与精细的木雕</figcaption></figure></section>
  <section class="hotel-story"><div class="hotel-story-copy"><h2>喝茶、读书、好好休息</h2><p>大院有茶室、书吧、音乐空间，客房以复古木质家具为特点。早晨品尝当地早餐，晚上回住处和家人坐着聊天，不必赶着再出门。</p></div><div class="hotel-feature-grid"><figure><img src="hotel--tea.jpg" alt="酒店茶室与木质家具" width="339" height="206" loading="lazy"><figcaption>房内的喝茶空间</figcaption></figure><figure><img src="hotel--room.jpg" alt="酒店客房布置参考" width="339" height="206" loading="lazy"><figcaption>客房布置参考（实际房型以住宿安排为准）</figcaption></figure></div></section>
  <section class="hotel-story spa-story"><div class="hotel-story-copy"><h2>温泉私汤</h2><p>民宿设有温泉泡池，喜欢泡温泉的家人可以在院内放松。具体使用安排以当天接待为准，老人泡汤时注意水温、台阶和防滑。</p></div><figure><img src="hotel--spa.jpg" alt="縂理大院温泉泡池与茶座" width="960" height="660" loading="lazy"><figcaption>酒店温泉泡池实景</figcaption></figure></section>
- <div class="hotel-address"><h2>酒店位置</h2><p>云南省腾冲市和顺镇水碓社区上一社24号刘家大院</p><p>电话：0875-5158001</p><a class="btn" id="hotelMapLink" href="https://uri.amap.com/search?keyword=%E8%85%BE%E5%86%B2%E7%B8%82%E7%90%86%E5%A4%A7%E9%99%A2&city=530581&view=map&callnative=1" target="_blank" rel="noopener noreferrer">高德地图 · 腾冲縂理大院 ↗</a></div>
+ <div class="hotel-address"><h2>酒店位置</h2><p>云南省腾冲市和顺镇水碓社区上一社24号刘家大院</p><p>电话：0875-5158001</p><a class="btn" id="hotelMapLink" href="https://uri.amap.com/poidetail?poiid=B0L6YPB8CJ&amp;src=tengchong-travel-guide&amp;callnative=1" data-poi="B0L6YPB8CJ" data-poi-name="和顺总理大院客栈" data-coords="98.458695,25.008185" target="_blank" rel="noopener noreferrer">高德地图 · 腾冲縂理大院 ↗</a></div>
  <p class="hotel-photo-credit">图片：Trip.com 縂理大院酒店相册；建筑和住宿介绍参考酒店资料与腾冲文旅关于特色民宿的介绍。照片为酒店环境，房型及设施以实际为准。</p>
 </div></section>
 <section id="atlas" hidden><div class="banner"><img src="visits--beihai-banner.jpg" style="object-position:50% 47%" alt="腾冲北海湿地"><h1>全景地图</h1></div>
@@ -622,8 +622,8 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
 
 // Public Gaode POI IDs verified against their exact published names and addresses.
 // For other places use a city-scoped live search, not an invented address or pin.
-const AMAP_POI={heshun:'B036B005AX',paper:'B0FFIGBAC8',lotus:'B036B0NDJX',gold:'B02B4008ET',tree:'B02B40MF07',papermeal:'B0FFJXJI3Q',teafood:'B0IUUBH67K',dai:'B02B40M9XV',meng:'B0FFGCX1QB',niu:'B0FFHEOWBF',mom:'B0FFHA00TZ',pin:'B0FFJM3QP4'};
-let HOTEL_POI=null;
+const AMAP_POI={hotel:'B0L6YPB8CJ',heshun:'B036B005AX',paper:'B0FFIGBAC8',lotus:'B036B0NDJX',gold:'B02B4008ET',tree:'B02B40MF07',papermeal:'B0FFJXJI3Q',teafood:'B0IUUBH67K',dai:'B02B40M9XV',meng:'B0FFGCX1QB',niu:'B0FFHEOWBF',mom:'B0FFHA00TZ',pin:'B0FFJM3QP4'};
+let HOTEL_POI={id:'B0L6YPB8CJ',name:'和顺总理大院客栈',coords:[98.458695,25.008185]};
 function setHotelPoi(spot){if(!spot?.id||!Array.isArray(spot.coords)||spot.coords.length!==2||!spot.coords.every(Number.isFinite))return;HOTEL_POI=spot;AMAP_POI.hotel=spot.id;const link=$('hotelMapLink');link.href=amapURI('/poidetail',{poiid:spot.id});link.dataset.poi=spot.id;link.dataset.poiName=spot.name;link.dataset.coords=spot.coords.join(',');link.textContent='高德地图 · '+spot.name+' ↗'}
 const AMAP_COORDS={paper:[98.679733,25.437108],niu:[98.457636,25.008412],mom:[98.454018,25.006511]};
 const AMAP_NAMES={heshun:'和顺古镇景区',teasea:'大地茶海森林康养基地',bapai:'坝派巨泉',lotus:'荷花温泉',camellia:'和睦茶花民俗文化体验馆',forest:'林家铺监测站',paper:'高黎贡手工造纸博物馆',papermeal:'结香人家龙氏非遗古纸传承体验馆',xinzhai:'以弗咖啡庄园 新寨村',coffee:'比顿咖啡产业文化园',biton:'比顿咖啡产业文化园',wild:'五道溪大本营 荒野厨房',gold:'勐焕大金塔',silver:'勐焕银塔',tree:'树包塔',pin:'品德宏 金塔店',flower:'和睦村 茶花宴',folk:'和睦村民俗文化体验馆',hotel:'縂理大院 刘家大院',airport:'腾冲驼峰机场 T2',ba:'傣故里花园餐厅 坝派',xi:'坝派溪谷曼傣餐厅',fang:'小芳傣味园 潞江坝',huke:'乎壳咖啡庄园 一坝餐厅'};
