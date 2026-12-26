@@ -192,9 +192,28 @@
       if(gen!==routeGeneration)break;
     }
   };
+  let hotelLookup;
+  async function resolveHotel(){
+    if(typeof HOTEL_POI!=='undefined'&&HOTEL_POI)return;
+    if(hotelLookup)return hotelLookup;
+    hotelLookup=(async()=>{
+      const am=await loadSdk();
+      await new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(new Error('PlaceSearch plugin timeout')),12000);am.plugin('AMap.PlaceSearch',()=>{clearTimeout(timer);resolve()})});
+      const ps=new am.PlaceSearch({city:'530581',citylimit:true,pageSize:10,pageIndex:1,extensions:'base'});
+      const run=(q)=>new Promise(resolve=>{const timer=setTimeout(()=>resolve([]),10000);ps.search(q,(status,result)=>{clearTimeout(timer);resolve(status==='complete'?(result?.poiList?.pois||[]):[])})});
+      const norm=x=>String(x||'').replace(/縂|總/g,'总').replace(/\s/g,'');
+      for(const query of ['腾冲縂理大院','总理大院']){
+        const results=await run(query);
+        const candidate=results.find(v=>norm(v.name).includes('总理大院')&&v.id&&v.location&&(/水碓|和顺|尹家坡|刘家/.test(v.address||'')||v.adcode==='530581'||v.citycode==='0875'));
+        if(candidate){let loc=candidate.location;const coords=[Number(loc.lng??loc.getLng?.()),Number(loc.lat??loc.getLat?.())];if(coords.every(Number.isFinite)){setHotelPoi({id:candidate.id,name:candidate.name,coords,address:candidate.address||''});return;}}
+      }
+    })().catch(()=>{}).finally(()=>{hotelLookup=null});
+    return hotelLookup;
+  }
   window.tcNativePage=page=>{
     if(page==='atlas'&&atlasVisible())showAtlas();
     if(page==='days')window.tcNativeDayRefresh(dayRoutePlans);
+    if(page==='hotel')resolveHotel();
   };
-  window.tcNativePage(get('atlas').hidden?'days':'atlas');
+  window.tcNativePage(!get('hotel').hidden?'hotel':get('atlas').hidden?'days':'atlas');
 })();

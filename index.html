@@ -239,22 +239,70 @@ body.atlas-open-body{overflow:hidden}
 }
 @media(max-height:570px){.map-preview .preview-nav{display:none}.map-card-main{grid-template-columns:70px minmax(0,1fr)}.map-card-img,.map-card-imgpair,.map-card-imgpair img{width:70px;height:64px}.map-card-actions{margin-top:4px}}
 </style>
-</head><body><div class="wrap">
-<header class="top"><div class="brand"><svg viewBox="0 0 42 36" fill="none" stroke="#175146" stroke-width="2.2"><circle cx="28" cy="8" r="5" fill="#d88446" stroke="none"/><path d="M1 23L15 6L30 23M20 23L31 13L41 23M3 28Q11 25 21 28T39 28M10 33H32"/></svg>滇西慢游</div><nav><a href="#days">每日行程</a><a href="#atlas">全景地图</a><a href="#hotel">酒店介绍</a></nav></header><main><section id="hotel" class="section" hidden><div class="banner"><img src="visits--heshun1.webp" style="object-position:50% 42%" alt="酒店所在的和顺古镇风景（非酒店实拍）"><h1>酒店介绍</h1></div>
-<div class="hotel hotel-intro"><div><small>和顺古镇 · 水碓村</small><h2>总理大院 · Purity Villa</h2><p class="hotel-stay">12 月 27 日入住 · 1 月 2 日退房<br>一家人住在和顺，六晚慢游</p><p>总理大院位于水碓村上一社 24 号刘家大院，近野鸭湖。老宅始建于 1933 年，走入院内可以看到传统天井、走马串阁楼和后花园。午后可以回院子喝茶，歇歇脚，再出门散步。</p><div class="actions"><a href="https://uri.amap.com/search?keyword=和顺縂理大院&city=530581&view=map&callnative=1" target="_blank" rel="noopener">打开高德找酒店 ↗</a><a href="tel:08755158001">拨打酒店前台</a></div></div><div class="hotel-info"><h3>住在古镇里</h3><p>老宅与水边步行街相邻。和顺的石板路和小巷有起伏，大家可以慢慢走、随时回院休息。九座车的下车处和行李接驳听从管家安排。</p><p><b>地址</b>　云南省腾冲市和顺镇水碓村上一社 24 号</p><p><b>酒店电话</b>　0875-5158001</p><div class="actions"><a href="https://www.sohu.com/a/476937668_100015055" target="_blank" rel="noopener">老宅故事及照片 ↗</a><a href="https://tw.trip.com/hotels/tengchong-hotel-detail-7856784/premier-compound-hotel/" target="_blank" rel="noopener">酒店相册与房型 ↗</a></div><small>顶部照片为和顺古镇风光。</small></div></div>
-</section>
+<style>
+#atlas #layers select,#atlas.atlas-map-open #layers select{
+ -webkit-appearance:none!important;appearance:none!important;background-color:#fff;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23344e43' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:11px 8px!important;padding:6px 29px 6px 11px!important;line-height:1.35;min-width:101px;max-width:148px;width:auto;
+}
+#atlas #layers #scope,#atlas.atlas-map-open #layers #scope{min-width:101px}
+#atlas.atlas-map-open .map-preview{padding-bottom:9px}
+#days .native-route-map,#days .route-frame{pointer-events:auto}
+.hotel-page{max-width:900px;margin:0 auto;padding:8px 0 16px}
+.hotel-head{margin:5px 0 20px}
+.hotel-eyebrow{display:inline-block;font-size:15px;color:#577164;font-weight:700;letter-spacing:.035em}
+.hotel-head h1{font-size:clamp(32px,4.5vw,47px);letter-spacing:.03em;color:#173e32;margin:8px 0 2px;line-height:1.2}
+.hotel-name-en{font-size:17px;color:#597468;margin:0 0 16px}
+.hotel-dates{display:flex;gap:11px;align-items:center;flex-wrap:wrap;padding:13px 16px;background:#eaf2e7;border:1px solid #d4e4d5;border-radius:12px;color:#174e3f;font-size:17px;margin:12px 0 15px}
+.hotel-head>p:last-child,.hotel-story-copy p,.hotel-address p{font-size:17px;line-height:1.75;color:#354c42}
+.hotel-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hotel-page figure{margin:0;overflow:hidden;border-radius:12px;background:#f1f5ef}
+.hotel-page figure img{display:block;width:100%;height:auto;aspect-ratio:339/206;object-fit:cover}
+.hotel-page figcaption{font-size:13px;padding:8px 10px;line-height:1.45;color:#526b5d}
+.hotel-story{display:grid;grid-template-columns:1fr 1.04fr;align-items:start;gap:22px;padding:22px 0;border-bottom:1px solid #dce6de}
+.hotel-story h2,.hotel-address h2{font-size:24px;color:#17483c;margin:3px 0 9px}
+.hotel-story-copy p{margin:0}
+.hotel-story .hotel-feature-grid{gap:8px}
+.spa-story figure img{aspect-ratio:960/660}
+.hotel-address{padding:20px 0 10px}
+.hotel-address .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;font-size:16px;padding:10px 16px;margin-top:8px}
+.hotel-photo-credit{font-size:12px;color:#75877b;line-height:1.5;margin-top:14px}
+@media(max-width:740px){
+ #atlas.atlas-map-open #layers select{min-width:94px;padding:6px 25px 6px 9px!important;background-position:right 8px center!important;font-size:13px}
+ #atlas.atlas-map-open #layers #scope{min-width:94px}
+ .hotel-page{padding-top:10px}.hotel-head h1{font-size:32px}
+ .hotel-head>p:last-child,.hotel-story-copy p,.hotel-address p{font-size:17px;line-height:1.75}
+ .hotel-story{display:flex;flex-direction:column;gap:13px;padding:20px 0}
+ .hotel-story figure,.hotel-story .hotel-feature-grid{width:100%}
+ .hotel-dates{font-size:16px;gap:8px;padding:11px 12px}
+ .hotel-page figcaption{font-size:12px;padding:7px}
+}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><svg viewBox="0 0 42 36" fill="none" stroke="#175146" stroke-width="2.2"><circle cx="28" cy="8" r="5" fill="#d88446" stroke="none"/><path d="M1 23L15 6L30 23M20 23L31 13L41 23M3 28Q11 25 21 28T39 28M10 33H32"/></svg>滇西慢游</div><nav><a href="#days">每日行程</a><a href="#atlas">全景地图</a><a href="#hotel">酒店介绍</a></nav></header><main><section id="hotel" class="section" hidden>
+<div class="hotel-page">
+ <header class="hotel-head"><span class="hotel-eyebrow">和顺古镇 · 六晚的家</span><h1>腾冲縂理大院</h1><p class="hotel-name-en">Purity Villa · 隐奢美学温泉民宿</p><p class="hotel-dates"><b>12 月 27 日入住</b><span>至</span><b>1 月 2 日退房</b></p><p>我们住在和顺古镇水碓村的刘家大院，离野鸭湖不远。这里是一座民国时期的传统合院，保留了木雕门窗、天井、走马串阁楼和后花园，也融入了茶室、书房与现代客房。</p></header>
+ <div class="hotel-feature-grid">
+  <figure><img src="hotel--roof.jpg" alt="縂理大院屋顶与院落" width="339" height="206"><figcaption>远山与古镇青瓦屋顶</figcaption></figure>
+  <figure><img src="hotel--courtyard.jpg" alt="纵深庭院、木结构阁楼和座席" width="339" height="206"><figcaption>木楼围合的天井庭院</figcaption></figure>
+ </div>
+ <section class="hotel-story"><div class="hotel-story-copy"><h2>住进老宅，慢慢感受和顺</h2><p>白天可以在水边散步、逛古镇，累了就回院子坐一坐。这里的木楼、雕花门窗和传统院落本身就很值得细看，傍晚亮灯后别有一种安静的气氛。</p></div><figure><img src="hotel--hall.jpg" alt="灯光点亮的院落正厅" width="339" height="206" loading="lazy"><figcaption>正厅与精细的木雕</figcaption></figure></section>
+ <section class="hotel-story"><div class="hotel-story-copy"><h2>喝茶、读书、好好休息</h2><p>大院有茶室、书吧、音乐空间，客房以复古木质家具为特点。早晨品尝当地早餐，晚上回住处和家人坐着聊天，不必赶着再出门。</p></div><div class="hotel-feature-grid"><figure><img src="hotel--tea.jpg" alt="酒店茶室与木质家具" width="339" height="206" loading="lazy"><figcaption>房内的喝茶空间</figcaption></figure><figure><img src="hotel--room.jpg" alt="酒店客房布置参考" width="339" height="206" loading="lazy"><figcaption>客房布置参考（实际房型以住宿安排为准）</figcaption></figure></div></section>
+ <section class="hotel-story spa-story"><div class="hotel-story-copy"><h2>温泉私汤</h2><p>民宿设有温泉泡池，喜欢泡温泉的家人可以在院内放松。具体使用安排以当天接待为准，老人泡汤时注意水温、台阶和防滑。</p></div><figure><img src="hotel--spa.jpg" alt="縂理大院温泉泡池与茶座" width="960" height="660" loading="lazy"><figcaption>酒店温泉泡池实景</figcaption></figure></section>
+ <div class="hotel-address"><h2>酒店位置</h2><p>云南省腾冲市和顺镇水碓社区上一社24号刘家大院</p><p>电话：0875-5158001</p><a class="btn" id="hotelMapLink" href="https://uri.amap.com/search?keyword=%E8%85%BE%E5%86%B2%E7%B8%82%E7%90%86%E5%A4%A7%E9%99%A2&city=530581&view=map&callnative=1" target="_blank" rel="noopener noreferrer">高德地图 · 腾冲縂理大院 ↗</a></div>
+ <p class="hotel-photo-credit">图片：Trip.com 縂理大院酒店相册；建筑和住宿介绍参考酒店资料与腾冲文旅关于特色民宿的介绍。照片为酒店环境，房型及设施以实际为准。</p>
+</div></section>
 <section id="atlas" hidden><div class="banner"><img src="visits--beihai-banner.jpg" style="object-position:50% 47%" alt="腾冲北海湿地"><h1>全景地图</h1></div>
 <div class="atlas-list-head"><div><h2>景点与餐厅</h2><p id="count"></p></div><button class="btn atlas-open" id="openAtlasMap" aria-label="打开地图模式"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>地图</button></div>
 <div class="atlas-map-head"><button id="closeAtlasMap" class="chip" aria-label="回到景点列表">‹ 返回</button><div><b>全景地图</b><small id="mapCount"></small></div><button class="chip" id="fit">看全图</button></div>
 <div class="toolbar atlas-filterbar" id="layers"></div><div class="toolbar" id="filters" hidden></div>
 <button class="chip" id="map30" data-jumpplan="1" hidden></button>
 <div class="atlas-list-mode"><div class="panel places" id="list"></div></div>
-<div class="atlas-map-mode-content" id="mapView"><div class="panel mc map-engaged" id="atlasCanvas"><div id="map"></div><div id="nativeAtlas" class="native-atlas" aria-label="高德精选地点地图" hidden></div><button id="mapListToggle" class="map-list-float" aria-label="返回列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M2 6h2M2 12h2M2 18h2"/></svg><span>列表</span></button><div class="atlas-map-status" id="mapmsg">地点为参考点 · 点击标记</div></div><div class="map-preview" id="mapPreview"><div class="preview-top"><span>点击地图地点，或左右滑动卡片</span><span id="previewCount"></span></div><div class="map-cards" id="mapCards" tabindex="0" aria-label="左右滑动查看景点"></div><div class="preview-nav"><button class="chip" id="prevCard" aria-label="上一处">‹ 上一处</button><button class="chip" id="nextCard" aria-label="下一处">下一处 ›</button></div></div></div>
+<div class="atlas-map-mode-content" id="mapView"><div class="panel mc map-engaged" id="atlasCanvas"><div id="map"></div><div id="nativeAtlas" class="native-atlas" aria-label="高德精选地点地图" hidden></div><button id="mapListToggle" class="map-list-float" aria-label="返回列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M2 6h2M2 12h2M2 18h2"/></svg><span>列表</span></button><div class="atlas-map-status" id="mapmsg">地点为参考点 · 点击标记</div></div><div class="map-preview" id="mapPreview"><div class="preview-top"><span>点击地图地点，或左右滑动卡片</span><span id="previewCount"></span></div><div class="map-cards" id="mapCards" tabindex="0" aria-label="左右滑动查看景点"></div></div></div>
 <section id="method" class="section"><details><summary>评分说明</summary><p>按本次冬季家庭旅行的体验、长辈友好度、景色、人文特色与交通便利度综合评分。80 分以上优先推荐，65–79 分可考虑，低于 65 分作备选。为行程参考，不是平台星级；实际花期、路况和营业情况以现场为准。</p></details></section></section><section class="section" id="days"><div class="banner"><img src="visits--hemu7.jpg" style="object-position:50% 54%" alt="和睦村的古茶树与瓦顶"><h1>每日行程</h1></div><div class="bar"><h2>12 月 27 日至 1 月 2 日</h2><button class="btn" id="export">生成司机行程单</button></div>
 <div id="tabs" class="tabs"></div><div id="twoPlans" role="group" aria-label="12 月 30 日路线" hidden>
  <button data-plan="split"><b>方案一 · 分两组</b><span>外婆逛茶花村，徒步组去林家铺。需另约一辆车。</span></button>
  <button data-plan="family"><b>方案二 · 一起走</b><span>上午和睦茶花村，下午界头造纸。一辆车即可。</span></button></div><div class="trip"><div class="detail" id="day"></div><div class="day-map-box">
-<div class="daymap-title" id="dayMapStart"><b>当天行程地图</b><button class="chip mobile-only" id="routeTouch" aria-pressed="false">操作地图</button></div><div id="dailyRoutes" class="daily-routes map-passive" aria-label="当天高德路线"></div>
+<div class="daymap-title" id="dayMapStart"><b>当天行程地图</b></div><div id="dailyRoutes" class="daily-routes" aria-label="当天高德路线"></div>
 <details id="dailyOffline" class="daily-offline"><summary>高德未加载？查看本地行程图</summary><div id="rmap"></div><p class="sub">本地图连线表示行程顺序，不表示实际道路。</p></details>
 </div></div>
 <div class="bar noteinfo"><span class="sub">高德路线按参考点算路。村落、餐厅及接驳点的实际入口请提前确认；切换日期、方案及餐厅后同步更新。</span></div>
@@ -484,7 +532,7 @@ function renderPreview(p,group){
  $('mapCards').innerHTML=previewPlaces.map(cardPreview).join('')||'<div class="empty">没有匹配地点，请调整筛选。</div>';
  previewIndex=0;previewIsMoving=true;$('mapCards').scrollLeft=0;requestAnimationFrame(()=>{previewIsMoving=false;paintPreview()});
 }
-function paintPreview(){document.querySelectorAll('#mapCards .map-card').forEach((e,i)=>e.classList.toggle('is-selected',i===previewIndex));$('previewCount').textContent=previewPlaces.length?(previewIndex+1)+' / '+previewPlaces.length:'0 处';$('prevCard').disabled=previewIndex<=0;$('nextCard').disabled=previewIndex>=previewPlaces.length-1;}
+function paintPreview(){document.querySelectorAll('#mapCards .map-card').forEach((e,i)=>e.classList.toggle('is-selected',i===previewIndex));$('previewCount').textContent=previewPlaces.length?(previewIndex+1)+' / '+previewPlaces.length:'0 处';}
 function moveToPlace(p,zoom=false){if(!p||!isAtlasMapVisible())return;
  if(zoom)map.setView(here(p),Math.max(map.getZoom()||9,13),{animate:false});else map.panTo(here(p),{animate:false});
  pins();window.tcNativeSelect?.(p,zoom)
@@ -508,7 +556,7 @@ $('mapCards').addEventListener('scroll',()=>{if(previewIsMoving||!previewPlaces.
  [...$('mapCards').children].forEach((e,i)=>{let a=e.getBoundingClientRect(),dist=Math.abs((a.left+a.right)/2-x);if(dist<best){best=dist;idx=i}});
  if(idx!==previewIndex){previewIndex=idx;atlasSelected=previewPlaces[idx];paintPreview();moveToPlace(atlasSelected,false)}
 },110)});
-$('prevCard').onclick=()=>goCard(previewIndex-1);$('nextCard').onclick=()=>goCard(previewIndex+1);
+
 $('mapCards').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goCard(previewIndex+(e.key==='ArrowRight'?1:-1))}});
 function setAtlasMode(on,focus=null){
  if(on&&$('atlas').hidden)return;
@@ -518,10 +566,10 @@ function setAtlasMode(on,focus=null){
  atlasSelected=focus||shown.find(q=>q.id===atlasSelected?.id)||shown[0]||null;renderPreview(atlasSelected);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!isAtlasMapVisible())return;map.invalidateSize({animate:false});fit();if(focus)moveToPlace(focus,true);window.tcNativeAtlasRefresh?.();if(focus)window.tcNativeLocate?.(focus)}));
 }
-$('openAtlasMap').onclick=()=>setAtlasMode(true);$('closeAtlasMap').onclick=$('mapListToggle').onclick=()=>setAtlasMode(false);
-$('fit').onclick=()=>{if(!isAtlasMapVisible())return;fit();window.tcNativeAtlasRefresh?.()};
+$('openAtlasMap').onclick=()=>{if(query){$('query').value=query='';atlasSelected=null;refresh()}setAtlasMode(true)};$('closeAtlasMap').onclick=$('mapListToggle').onclick=()=>setAtlasMode(false);
+$('fit').onclick=()=>{if(!isAtlasMapVisible())return;resetAtlas();atlasSelected=null;refresh()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&atlasMode&&!modal.open&&!light.open)setAtlasMode(false)});
-$('routeTouch').onclick=()=>{let passive=$('dailyRoutes').classList.toggle('map-passive');$('routeTouch').textContent=passive?'操作地图':'完成地图操作';$('routeTouch').setAttribute('aria-pressed',String(!passive))};
+
 
 function row(p){return p.eat?'<button class="row eatrow" data-food="'+p.id+'">'+dinnerLabel(p)+'</button>':'<button class="row" data-id="'+p.id+'"><img loading="lazy" alt="'+esc(p.name)+'笔记预览" src="'+p.cover+'"><div><small>'+p.region+' · '+p.drive+'</small><strong>'+(fav.has(p.id)?'★ ':'')+p.name+'</strong><p>'+esc(placeIntro(p))+'</p></div><div class="score '+(p.id==='tea'?'orange':'')+'">'+p.score+'<small>'+(p.id==='tea'?'暂评':'综合分')+'</small></div></button>'}
 let filters=['全部','腾冲','和顺','芒市','瑞丽','保山方向','少爬坡','收藏'];
@@ -542,18 +590,18 @@ function refresh(){showPlan();
  if(isAtlasMapVisible()){atlasSelected=shown.find(q=>q.id===atlasSelected?.id)||shown[0]||null;renderPreview(atlasSelected);fit();window.tcNativeAtlasRefresh?.()}
 }
 function resetAtlas(){filter=kind='全部';scope='all';sort='score';$('query').value=query=''}
-function locateSpot(p){if(modal.open)modal.close();resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();switchPage('atlas');setAtlasMode(true,p)}
+function locateSpot(p){if(modal.open)modal.close();switchPage('atlas');resetAtlas();kind=p.eat?'餐厅':'景点';$('query').value=query=p.name;refresh();setAtlasMode(true,p)}
 function switchPage(page,scroll=true){
  if(page==='logistics')page='hotel';
  if(atlasMode&&page!=='atlas')setAtlasMode(false);
  for(let s of ['hotel','atlas','days'])$(s).hidden=s!==page;
  document.querySelectorAll('nav a').forEach(el=>{el.classList.toggle('current',el.hash==='#'+page);if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  try{history.replaceState(null,'','#'+page)}catch{}
- if(page==='days'){rmap.invalidateSize();showDay()}
+ if(page==='atlas'){resetAtlas();atlasSelected=null;refresh()}if(page==='days'){rmap.invalidateSize();showDay()}
  window.tcNativePage?.(page);if(scroll)window.scrollTo({top:0,behavior:'instant'})
 }
 
-function dayFocus(i){active=i;$('dailyRoutes').classList.add('map-passive');$('routeTouch').textContent='操作地图';$('routeTouch').setAttribute('aria-pressed','false');showDay();let el=$('tabs').children[i];$('tabs').scrollLeft=el.offsetLeft-$('tabs').offsetLeft-15}
+function dayFocus(i){active=i;showDay();let el=$('tabs').children[i];$('tabs').scrollLeft=el.offsetLeft-$('tabs').offsetLeft-15}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();switchPage(a.hash.slice(1))});
 $('export').onclick=exportDriver;
 $('tabs').innerHTML=days.map((d,i)=>'<button data-day="'+i+'"><b>'+d[0]+'</b><span>'+d[1]+'</span></button>').join('');
@@ -575,6 +623,8 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
 // Public Gaode POI IDs verified against their exact published names and addresses.
 // For other places use a city-scoped live search, not an invented address or pin.
 const AMAP_POI={heshun:'B036B005AX',paper:'B0FFIGBAC8',lotus:'B036B0NDJX',gold:'B02B4008ET',tree:'B02B40MF07',papermeal:'B0FFJXJI3Q',teafood:'B0IUUBH67K',dai:'B02B40M9XV',meng:'B0FFGCX1QB',niu:'B0FFHEOWBF',mom:'B0FFHA00TZ',pin:'B0FFJM3QP4'};
+let HOTEL_POI=null;
+function setHotelPoi(spot){if(!spot?.id||!Array.isArray(spot.coords)||spot.coords.length!==2||!spot.coords.every(Number.isFinite))return;HOTEL_POI=spot;AMAP_POI.hotel=spot.id;const link=$('hotelMapLink');link.href=amapURI('/poidetail',{poiid:spot.id});link.dataset.poi=spot.id;link.dataset.poiName=spot.name;link.dataset.coords=spot.coords.join(',');link.textContent='高德地图 · '+spot.name+' ↗'}
 const AMAP_COORDS={paper:[98.679733,25.437108],niu:[98.457636,25.008412],mom:[98.454018,25.006511]};
 const AMAP_NAMES={heshun:'和顺古镇景区',teasea:'大地茶海森林康养基地',bapai:'坝派巨泉',lotus:'荷花温泉',camellia:'和睦茶花民俗文化体验馆',forest:'林家铺监测站',paper:'高黎贡手工造纸博物馆',papermeal:'结香人家龙氏非遗古纸传承体验馆',xinzhai:'以弗咖啡庄园 新寨村',coffee:'比顿咖啡产业文化园',biton:'比顿咖啡产业文化园',wild:'五道溪大本营 荒野厨房',gold:'勐焕大金塔',silver:'勐焕银塔',tree:'树包塔',pin:'品德宏 金塔店',flower:'和睦村 茶花宴',folk:'和睦村民俗文化体验馆',hotel:'縂理大院 刘家大院',airport:'腾冲驼峰机场 T2',ba:'傣故里花园餐厅 坝派',xi:'坝派溪谷曼傣餐厅',fang:'小芳傣味园 潞江坝',huke:'乎壳咖啡庄园 一坝餐厅'};
 const AMAP_CENTERS={'530581':[98.496,25.023],'533103':[98.58,24.44],'533102':[97.85,24.015],'530502':[99.168,25.12],'530523':[98.69,24.58]};
@@ -674,6 +724,7 @@ function appSchemeFor(url,platform){
  if(u.hostname==='uri.amap.com'||u.hostname==='www.amap.com'||u.hostname==='amap.com'||u.hostname==='ditu.amap.com'){
    let poi=u.searchParams.get('poiid')||u.pathname.match(/\/place\/([A-Z0-9]+)/i)?.[1];
    let id=poi?Object.keys(AMAP_POI).find(k=>AMAP_POI[k]===poi):null;
+   if(id==='hotel'&&HOTEL_POI){const [lon,lat]=HOTEL_POI.coords;if(ios)return href('iosamap://viewMap',{sourceApplication:app,poiname:HOTEL_POI.name,lat,lon,dev:'0'});return href('amapuri://poi/detail',{poiname:HOTEL_POI.name,lat,lon,poiid:HOTEL_POI.id})}
    let p=id?(lookup(id)||(id==='library'?LIBRARY:null)):null;
    let kw=u.searchParams.get('keyword')||(p?amapName(p):null);
    // Prefer a verified POI ID for Android; otherwise use the provider's official name search.
@@ -711,4 +762,4 @@ switchPage(['atlas','logistics','hotel','days'].includes(location.hash.slice(1))
 window.addEventListener('resize',()=>{if(isAtlasMapVisible()){map.invalidateSize();fit();window.tcNativeAtlasRefresh?.()}if(!$('days').hidden){rmap.invalidateSize();drawRoute()}});
 
 
-</script><script src="amap-config.js"></script><script src="amap-native.js?v=20261226g"></script></body></html>
+</script><script src="amap-config.js"></script><script src="amap-native.js?v=20261226h"></script></body></html>
